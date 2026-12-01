@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aria-independent-core"
-version = "0.1.0"
-description = "ARIA 2.0 frozen offline foundation"
+version = "0.2.0"
+description = "ARIA 2.0 offline provider integrity and resource governance"
 requires-python = ">=3.11"
 dependencies = []
 license = "MIT"

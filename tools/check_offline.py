@@ -7,7 +7,7 @@ import tempfile
 import venv
 
 ROOT = Path(__file__).resolve().parents[1]
-COUNT = 49
+COUNT = 113
 
 
 def main():

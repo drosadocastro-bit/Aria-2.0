@@ -11,6 +11,8 @@ TIMEOUT_SECONDS = 5.0
 
 
 class ErrorCode(StrEnum):
+    BUDGET = "budget_exhausted"
+    ACCOUNTING = "accounting_integrity"
     INPUT = "invalid_input"
     DISABLED = "cloud_disabled"
     UNAVAILABLE = "unavailable"
@@ -24,6 +26,12 @@ class ProviderError(Exception):
     def __init__(self, code: ErrorCode):
         self.code = code
         super().__init__(code.value)
+
+
+class AccountingEvidence(StrEnum):
+    ELIGIBLE = "eligible"
+    INSUFFICIENT = "insufficient_evidence"
+    CONTRADICTORY = "contradictory_usage"
 
 
 class Health(StrEnum):
@@ -79,12 +87,32 @@ def dispatch_request(source: RequestSource) -> Request | None:
 class Usage:
     input_tokens: int
     output_tokens: int
+    cached_tokens: int = 0
+    cache_write_tokens: int = 0
+    reasoning_tokens: int = 0
+    ttl_30m_tokens: int | None = None
+    ttl_12h_tokens: int | None = None
 
     def __post_init__(self):
-        if any(type(n) is not int or n < 0 for n in (self.input_tokens, self.output_tokens)):
+        counts = (self.input_tokens, self.output_tokens, self.cached_tokens,
+                  self.cache_write_tokens, self.reasoning_tokens)
+        if any(type(n) is not int or n < 0 for n in counts):
             raise ProviderError(ErrorCode.RESPONSE)
-        if self.output_tokens > OUTPUT_TOKENS:
+        if (self.output_tokens > OUTPUT_TOKENS or self.reasoning_tokens > self.output_tokens
+                or self.ordinary_input_tokens < 0):
             raise ProviderError(ErrorCode.RESPONSE)
+        durations = (self.ttl_30m_tokens, self.ttl_12h_tokens)
+        if durations != (None, None):
+            if any(type(n) is not int or n < 0 for n in durations) or sum(durations) != self.cache_write_tokens:
+                raise ProviderError(ErrorCode.RESPONSE)
+
+    @property
+    def ordinary_input_tokens(self) -> int:
+        return self.input_tokens - self.cached_tokens - self.cache_write_tokens
+
+    @property
+    def total_tokens(self) -> int:
+        return self.input_tokens + self.output_tokens
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,6 +120,9 @@ class Reply:
     text: str
     usage: Usage | None = None
     phase: Literal["final_answer"] | None = None
+    requested_model: str | None = None
+    reported_model: str | None = None
+    accounting: AccountingEvidence | None = None
 
     def __post_init__(self):
         if not isinstance(self.text, str) or len(self.text) > MAX_OUTPUT_CHARS or not self.text.strip():
@@ -100,6 +131,14 @@ class Reply:
             raise ProviderError(ErrorCode.RESPONSE)
         if self.phase not in (None, "final_answer"):
             raise ProviderError(ErrorCode.RESPONSE)
+
+
+def settlement_usage(reply: Reply) -> Usage:
+    """Internal consumers accept only a reply that passed the local evidence decision."""
+    if (type(reply) is not Reply or reply.accounting is not AccountingEvidence.ELIGIBLE
+            or type(reply.usage) is not Usage):
+        raise ValueError("Unverified settlement evidence.")
+    return reply.usage
 
 
 @runtime_checkable

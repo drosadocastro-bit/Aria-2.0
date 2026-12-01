@@ -3,10 +3,12 @@ from collections.abc import Coroutine
 from dataclasses import dataclass
 from enum import StrEnum
 
+from aria.brain.accounting import OfflineBudget
 from aria.brain.fixture import FixtureProvider
 from aria.brain.openai import OpenAIResponses, ResponsesTransport
-from aria.brain.types import Health, Message, Provider, ProviderError, Reply, Request
+from aria.brain.types import AccountingEvidence, Health, Message, Provider, ProviderError, Reply, Request
 from aria.core.config import Capabilities, Identity, MemoryMode, ProviderName, load_identity
+from aria.governance.budget import Execution
 from aria.memory.session import Session
 from aria.security.credentials import CredentialProvider
 
@@ -27,14 +29,15 @@ class RuntimeState:
 
 class Runtime:
     def __init__(self, capabilities: Capabilities, *, credentials: CredentialProvider | None = None,
-                 transport: ResponsesTransport | None = None):
+                 transport: ResponsesTransport | None = None, budget: OfflineBudget | None = None,
+                 execution: Execution | None = None):
         self.identity: Identity = load_identity()
         self._capabilities = capabilities
         self._provider: Provider
         if capabilities.provider is ProviderName.FIXTURE:
             self._provider = FixtureProvider()
         else:
-            self._provider = OpenAIResponses(capabilities, credentials, transport)
+            self._provider = OpenAIResponses(capabilities, credentials, transport, budget=budget, execution=execution)
         self._session = Session(capabilities.memory)
         self._lifecycle = Lifecycle.NEW
         self._conversation_lock = asyncio.Lock()
@@ -87,5 +90,7 @@ class Runtime:
                 self._require_running()
                 raise
             self._require_running()
-            self._session.remember(grant, user, Message("assistant", reply.text, reply.phase))
+            # Budget-free replay exposes raw usage for diagnostics. Contradictions never enter history.
+            if reply.accounting is not AccountingEvidence.CONTRADICTORY:
+                self._session.remember(grant, user, Message("assistant", reply.text, reply.phase))
             return reply

@@ -1,5 +1,6 @@
 """Exercise response selection, including what actually goes on the next request."""
 import unittest
+from tests.fixture_binding import WiredFixtureCase
 from unittest.mock import AsyncMock
 
 from aria.brain.types import ErrorCode, ProviderError
@@ -21,12 +22,12 @@ def envelope(*items, **fields):
             "status": "completed", "error": None, "incomplete_details": None, "output": list(items)} | fields
 
 
-class ResponseIntegrityTests(unittest.IsolatedAsyncioTestCase):
+class ResponseIntegrityTests(WiredFixtureCase):
     def setUp(self):
         keys = AsyncMock()
         keys.read.return_value = "fixture-key"
         self.transport = AsyncMock()
-        self.rt = Runtime(Capabilities(ProviderName.OPENAI, True, MemoryMode.SESSION),
+        self.rt = self.fixture_runtime(Capabilities(ProviderName.OPENAI, True, MemoryMode.SESSION),
                           credentials=keys, transport=self.transport)
         self.rt.start()
         self.addCleanup(self.rt.close)

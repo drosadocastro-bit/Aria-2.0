@@ -5,6 +5,7 @@ from pathlib import Path
 import pkgutil
 from tempfile import TemporaryDirectory
 import unittest
+from tests.fixture_binding import WiredFixtureCase
 from unittest.mock import AsyncMock
 
 import aria
@@ -58,7 +59,7 @@ class ConfigurationTests(unittest.TestCase):
                          .policy_revision, 1)
 
 
-class RuntimeTests(unittest.IsolatedAsyncioTestCase):
+class RuntimeTests(WiredFixtureCase):
     async def test_start_close_and_rejection_after_shutdown(self):
         runtime = Runtime(Capabilities(memory=MemoryMode.SESSION))
         with self.assertRaises(RuntimeError):
@@ -128,9 +129,9 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
         credentials, transport = AsyncMock(), AsyncMock()
         credentials.read.return_value = "fixture-only"
         transport.post.side_effect = [OSError("failed"),
-            {"status": "completed", "output": [{"type": "message", "role": "assistant", "status": "completed",
+            {"model": "gpt-6-luna", "status": "completed", "output": [{"type": "message", "role": "assistant", "status": "completed",
              "content": [{"type": "output_text", "text": "ok"}]}]}]
-        runtime = Runtime(Capabilities(ProviderName.OPENAI, True, MemoryMode.SESSION),
+        runtime = self.fixture_runtime(Capabilities(ProviderName.OPENAI, True, MemoryMode.SESSION),
                           credentials=credentials, transport=transport)
         runtime.start()
         with self.assertRaises(ProviderError):
@@ -156,14 +157,14 @@ class RuntimeTests(unittest.IsolatedAsyncioTestCase):
             sent.append(payload)
             entered.set()
             await release.wait()
-            return {"status": "completed", "output": [{"type": "message", "role": "assistant", "status": "completed",
+            return {"model": "gpt-6-luna", "status": "completed", "output": [{"type": "message", "role": "assistant", "status": "completed",
                     "content": [{"type": "output_text", "text": "ok"}]}]}
 
         transport = AsyncMock()
         transport.post.side_effect = post
         creds = AsyncMock()
         creds.read.return_value = "fixture-only"
-        runtime = Runtime(Capabilities(ProviderName.OPENAI, True, MemoryMode.SESSION),
+        runtime = self.fixture_runtime(Capabilities(ProviderName.OPENAI, True, MemoryMode.SESSION),
                           credentials=creds, transport=transport)
         runtime.start()
         pending = asyncio.create_task(runtime.converse("retire"))

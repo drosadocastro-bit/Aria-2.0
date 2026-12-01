@@ -1,6 +1,7 @@
 import asyncio
 import traceback
 import unittest
+from tests.fixture_binding import WiredFixtureCase
 from unittest.mock import AsyncMock
 
 from aria.brain.fixture import FixtureProvider
@@ -18,14 +19,17 @@ def message(text="fixture answer"):
             "content": [{"type": "output_text", "text": text}]}
 
 
-class ProviderTests(unittest.IsolatedAsyncioTestCase):
+class ProviderTests(WiredFixtureCase):
     def setUp(self):
         self.capabilities = Capabilities(ProviderName.OPENAI, True)
         self.transport, self.credentials = AsyncMock(), AsyncMock()
         self.credentials.read.return_value = "fixture-test-bearer"
-        self.transport.post.return_value = {"status": "completed", "output": [{"type": "reasoning"}, message()],
-                                            "usage": {"input_tokens": 8, "output_tokens": 5}}
-        self.adapter = OpenAIResponses(self.capabilities, self.credentials, self.transport)
+        self.transport.post.return_value = {"model": "gpt-6-luna", "status": "completed",
+                "output": [{"type": "reasoning"}, message()],
+                "usage": {"input_tokens": 8, "output_tokens": 5, "total_tokens": 13,
+                          "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0},
+                          "output_tokens_details": {"reasoning_tokens": 0}}}
+        self.adapter = self.fixture_adapter(self.capabilities, self.credentials, self.transport)
         self.request = Request("Independent identity", (Message("user", "hello"),))
 
     async def test_offline_provider_contract_and_determinism(self):
@@ -53,7 +57,7 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
     async def test_gate_precedes_credentials_and_transport(self):
         for settings in (Capabilities(), Capabilities(ProviderName.OPENAI, False),
                          Capabilities(ProviderName.FIXTURE, True)):
-            gated = OpenAIResponses(settings, self.credentials, self.transport)
+            gated = self.fixture_adapter(settings, self.credentials, self.transport)
             self.assertIs(gated.health(), Health.DISABLED)
             with self.assertRaises(ProviderError) as ctx:
                 await gated.converse(self.request)
@@ -62,7 +66,7 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
         self.credentials.read.assert_not_called()
 
     async def test_missing_transport_precedes_credentials(self):
-        unwired = OpenAIResponses(self.capabilities, self.credentials)
+        unwired = self.fixture_adapter(self.capabilities, self.credentials)
         self.assertIs(unwired.health(), Health.UNWIRED)
         with self.assertRaises(ProviderError) as ctx:
             await unwired.converse(self.request)
@@ -109,7 +113,7 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
                 cancelled.set()
 
         self.transport.post.side_effect = stalled
-        adapter = OpenAIResponses(self.capabilities, self.credentials, self.transport, timeout=0.02)
+        adapter = self.fixture_adapter(self.capabilities, self.credentials, self.transport, timeout=0.02)
         with self.assertRaises(ProviderError) as ctx:
             await adapter.converse(self.request)
         self.assertIs(ctx.exception.code, ErrorCode.TIMEOUT)
@@ -121,7 +125,7 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
             await asyncio.Event().wait()
 
         self.credentials.read.side_effect = slow
-        adapter = OpenAIResponses(self.capabilities, self.credentials, self.transport, timeout=0.02)
+        adapter = self.fixture_adapter(self.capabilities, self.credentials, self.transport, timeout=0.02)
         with self.assertRaises(ProviderError) as ctx:
             await adapter.converse(self.request)
         self.assertIs(ctx.exception.code, ErrorCode.TIMEOUT)
@@ -130,20 +134,25 @@ class ProviderTests(unittest.IsolatedAsyncioTestCase):
     async def test_deadline_limits(self):
         for timeout in (0, -1, True, float("nan"), 5.1):
             with self.assertRaises(ValueError):
-                OpenAIResponses(self.capabilities, timeout=timeout)
+                self.fixture_adapter(self.capabilities, timeout=timeout)
 
     async def test_response_validation(self):
         cases = [
             {}, {"status": "incomplete", "output": [message()]},
             {"output": [{"type": "function_call"}]}, {"output": []}, {"output": [message(" ")]},
             {"output": [message("x" * (MAX_OUTPUT_CHARS + 1))]}, {"output": [message("fixture-test-bearer")]},
-            {"output": [message()], "usage": {"input_tokens": True, "output_tokens": 1}},
-            {"output": [message()], "usage": {"input_tokens": 3, "output_tokens": OUTPUT_TOKENS + 1}},
+            {"output": [message()], "usage": {"input_tokens": True, "output_tokens": 1, "total_tokens": 2,
+                "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0},
+                "output_tokens_details": {"reasoning_tokens": 0}}},
+            {"output": [message()], "usage": {"input_tokens": 3, "output_tokens": OUTPUT_TOKENS + 1,
+                "total_tokens": OUTPUT_TOKENS + 4,
+                "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0},
+                "output_tokens_details": {"reasoning_tokens": 0}}},
             {"output": [message(), {"type": "function_call"}]}, {"output": [{"type": "message", "role": "user"}]},
         ]
         for case in cases:
             with self.subTest(case=str(case)[:50]):
-                self.transport.post.return_value = {"status": "completed"} | case
+                self.transport.post.return_value = {"model": "gpt-6-luna", "status": "completed"} | case
                 with self.assertRaises(ProviderError) as ctx:
                     await self.adapter.converse(self.request)
                 self.assertIs(ctx.exception.code, ErrorCode.RESPONSE)

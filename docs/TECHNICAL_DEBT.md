@@ -1,5 +1,5 @@
-# Phase 0 technical debt
+# Technical debt and live activation
 
-At the Phase 0 freeze, R1-04 (reported model identity, Medium), R1-06 (token-total consistency, Low) and R1-07 (credential-bearing cancellation frames, Low) were mandatory pre-live gates. R1-08 recorded two weak regression assertions. R3-DOC-01 concerned stale threat-model line references. These are the dispositions at this historical foundation revision. Later checkpoints record their own evidence.
+The historical R1-04 model-identity, R1-06 token-accounting and R1-07 cancellation findings were independently closed for the original offline cases. Strengthened R1-08 controls detect both targeted regressions. P1C-R5-F01 and P1C-R5-F02 closed on the accepted R6 candidate. P1C-R5-N01 resolves the pinned mandatory tool-choice interpretation. R7-N01 documents the annotation scope. The low-severity P1C-R1-N01 parser qualification remains scoped to recognized fields.
 
-The fixture exercises local behavior. Real account entitlement, effective pricing, production credential handling, billable transport and vehicle safety require separate qualification and authorization.
+**P1C-R1-G01 is OPEN and mandatory for live activation.** Required evidence includes an independently protected freshness witness, trusted time, trusted dispatch and credential enforcement, independently verified real transport, OpenAI account entitlement and model availability, effective pricing and tier, provider-side spending controls and reconciliation, an approved budget, and separate explicit authorization for the first billable request. Live inference and vehicle operation are unauthorized and unvalidated.

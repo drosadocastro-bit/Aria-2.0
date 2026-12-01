@@ -1,23 +1,27 @@
 {
-  "R7_independent_evidence_sha256": null,
+  "R7_independent_evidence_sha256": "5806f260104bdef690b07e2a2e210051211232d59f402e180693d0026325a39b",
   "accepted_files": {
     ".gitignore": "3a4fe1ba947f7171368c34ba336b3ba45f68d31466e14a17078c6837cd704bd3",
-    "README.md": "80cea47eb6291ee49a11faff2f0d480ac04040ca24061a84443fe0b4bfeeddb7",
+    "README.md": "dc01461cbc307b8d392430c71481598312101791bf48909d0a5cc3612594145f",
     "aria/__init__.py": "24425e79a7c4a48ef3ea3035e4d5099dfbf7c61607b756e946fc846aa508d65d",
-    "aria/__main__.py": "69deef4f61c4228bcf6b6e5f4b0729a655c69cd3ed3febefe84dafd20c0ce00a",
+    "aria/__main__.py": "238eb54979b64eb969286d41ce184ea91847ab541c0ae7c46d835eadf48b8337",
     "aria/agents/__init__.py": "4a29554b728d5c01e4821c0b2f54911f29466af6bd37730711f372b820a78331",
     "aria/agents/music/__init__.py": "5c0934854167b1691946dc748ab4b356cdae0235f5c9aee153ba78c45b2c9f29",
     "aria/agents/technical/__init__.py": "cdf9db974d00448dacc14ccb1edb4d1337069e25102e981fd624bcf83e0e7fd0",
     "aria/agents/vehicle/__init__.py": "036d994e610508f7a21b84f9e8b7f21b7e0086cc5faa59d62d18b419bbb326ed",
     "aria/brain/__init__.py": "350b3a82493496dde5cb127c504968b02db2f221a2c1e3073f0d92f6c470e5a1",
+    "aria/brain/accounting.py": "e8b5916bff5b1f85dd1d51fc762c28ad82e65f4a3056711eedda8b5ec9e5a328",
     "aria/brain/fixture.py": "49df05640355811e332f7a6262f851725c2788217b734c19b513e3853fb9ea24",
-    "aria/brain/openai.py": "a23a749c709652aa8c634806cee46bea6f4ceb16a6b8253cd9fd106a0c9ab645",
-    "aria/brain/types.py": "34d54e671c05ea081fe0838656568e635c45182a461cc1eb0a7e86bcdce68bae",
+    "aria/brain/openai.py": "69d74a4d23f7fa6e31fef960ae8fcfc174d8debba9c989e833fc1b5fad458a78",
+    "aria/brain/replay.py": "277ec9c37ccc30a152d8a46e9134bee504d96c9bca152994ff9093f606752a0f",
+    "aria/brain/tool_usage.py": "f2fd7a5aa7e61abab66c19d8d843daccb44d7bf1caef5cdcb73b9f2ff5b9cef2",
+    "aria/brain/types.py": "f4a941f731ee0c15ce86266962cf22a3063625352dbcbf368ea50a2c26d358bc",
     "aria/core/__init__.py": "65c903cce71a6b8b1fd08f3359dd1bc396c70cdf5edab8447e673fb36fc413f4",
     "aria/core/config.py": "d06867254bf07139271e78a22e00aca73ff99e91a82bed065e2d54d3731bb7aa",
     "aria/core/identity.toml": "c5dcecd07086eb49274002667b71c8f411c4df6f93386140d4ae35d7c3381fbc",
-    "aria/core/runtime.py": "863bfa7c1b0b44074d98b8af85853dbd30e96045e876bda2fa014001220f32b7",
+    "aria/core/runtime.py": "8f99425d37dd63acb07a80b02df1be810aa73bb5736efb179ec37e5ec63d8894",
     "aria/governance/__init__.py": "f77098067b679fa16ce8bebebe826ba00cf07279eba617023ffd0a284c3c2ba2",
+    "aria/governance/budget.py": "b07308ad8b2936700f7aa7e7766dd98e9675703e2f6c4853e821196d6030adb4",
     "aria/governance/policy.py": "7c819467d32a5b5215eab4462a6efc4f51d0f6896c60c4923a19e62b70b00c40",
     "aria/memory/__init__.py": "6d1871e4b04252f111cbd47bb7b51cf311148d9c502d9e5713cb84244c721209",
     "aria/memory/contracts.py": "0451b75d4d848d2585c873082facc5469fab7bf2ccdeca412d1df0d250bb4aff",
@@ -27,23 +31,36 @@
     "aria/voice/__init__.py": "df4e0dc3c2fe12677a9515fda03c55b80e8bc8dcaabbf769f485057066f7d309",
     "config/aria.toml": "87ece4a6f4a87236787b1ccc57c33c186d44aa8c6ba5f48c49d8173b4998fb18",
     "data/.gitignore": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
-    "docs/ARCHITECTURE.md": "4813b38a686579fef38de3933ae200670bb0d81053010634d53de46aca0ddf59",
+    "docs/ARCHITECTURE.md": "c2640b687675ede01d82a9144a67916ee6021e93b451e0ac31c969a7555084c6",
     "docs/BOOTSTRAP_REPORT.md": "efef4f272ec0a5e5eeb9e8726adfa59870c06783b0a2a803ddef9442a13e0358",
     "docs/COMPONENT_MANIFEST.json": "bea5608c05aa78d24eb5a8992baceb0474b28352292add6d917ef7b8ba0ff367",
     "docs/PHASE_0_CONTRACT.md": "15f61d102b4dcdd8bc0c342dbf4098dc634b1cbe978acb643d59103b8721b7eb",
+    "docs/R4-RECEIPT-CONSISTENCY-MATRIX.md": "196ea08a85e2848be828aa4df1ecc323459b07798bd8d196bd60e3c3a21e36d0",
+    "docs/R6-DECISION-PRECEDENCE-CONTRACT.md": "c2bf99e5c6df7bbd885bace98c5fdad52298bd534b58e779c591ff1734ce1661",
+    "docs/R6-EVIDENCE-PRESERVATION-CONTRACT.md": "f719f7cbd65a48f68657cd92736174baa94a5a895093543e1722f67d33884b81",
+    "docs/R6-RECEIPT-CONSISTENCY-MATRIX.md": "2433585c7179ce63b30790e4897cf918c1775287cb79ed0d8163aabc2ebf5d3e",
+    "docs/SETTLEMENT_EVIDENCE.md": "5391c45b1ff56cecbc2adca9c4ffc9a270a01c5a1094e11ed784315f9825456b",
     "docs/THIRD_PARTY.md": "356bbe2746ccfddce19c0d7c776874a79a7dfa88d213232e82941cdbe56559bd",
-    "docs/THREAT_MODEL.md": "13a080cb50d7926a90c0f5bffa7125415c7101387b0872225867eb03b2cefc84",
+    "docs/THREAT_MODEL.md": "2ebe182607251b929670e06b6ac693addf106e8bd802240d3e4ef5bd9447626f",
     "pyproject.toml": "387c78bd4444fed7f07150175ae59a0cce0d58b38990058100609c57af7ca415",
     "tests/__init__.py": "d4b60994df0bfcee55e80a66b93310894c18ae1f971af0a2d8dffa52f33fa989",
+    "tests/fixture_binding.py": "a0e7a089abdd2ae301a5a9075258116a888a688c8169d065831af2b3ef862e9e",
     "tests/run_offline.py": "d49d14d77367d1227066a65fcb15770c366739a2737042e1ea93b0a8d2f5bebc",
     "tests/test_boundaries.py": "5cd8ad0009af95e50827ea5cc6b02d03e2676636b1c4ef8bec6bb8b27ba21cd5",
-    "tests/test_core.py": "4c73ebbc1ab706bada65c354a8f40966077c51ba5124438493f21185e1d3ef59",
-    "tests/test_provider.py": "014db9cb71791ca9119e2385b437f499f64885e86270fac56a7a526b3ebba585",
-    "tests/test_r2_memory.py": "0711b0aec1ddc915a77c48b8592228a627ecd946a43cabf77508ce744955b616",
-    "tests/test_r2_responses.py": "e62b411fab08086f6d6f5b9363128ca047043328bfedfccab94460762db0f9df"
+    "tests/test_core.py": "9b44426c62fb2a577f99b5fc2d15e358876e247fadb21ee32af4f3c6b029e2ed",
+    "tests/test_p1a_budget.py": "ee2b06a691fc161807d82030204fd5a6b4a572fec31123090cfcf6854cc968e1",
+    "tests/test_p1a_integrity.py": "1fcddd66594e6a930dc23adb72d1d3495d4baaf83700b472a2f46ebfe15329f4",
+    "tests/test_p1c_preflight.py": "9a59e639a091aa135fc59545039621a7c514bab0d4c6d908c9555ef07b50ca68",
+    "tests/test_p1c_quality.py": "322ff9d9658fa563027cc6305054050f4b87bef76091b6b34636796160edd176",
+    "tests/test_p1c_settlement.py": "07768e5a4f984a84b4c94cbab7f0ef8bf70848cc786f0a326c36496b3c21ae49",
+    "tests/test_provider.py": "5912c5047938ff57db3f9bf4c6560ec00ea9d9da4b07aefb4b1309128f998d9c",
+    "tests/test_r2_memory.py": "effe42e81673ed4ae5b19d81791e767c0a6ff9a65405b9581efd69f541cf30ca",
+    "tests/test_r2_responses.py": "f6de216a7b9efae8d3b363a2cb3975fd3b61e59090553376cbf135e2ffbe7694",
+    "tests/test_r4_settlement.py": "b2975ba93521e06463143077d7b5d0cffb184152c0070651f97898fc59cd3237",
+    "tests/test_r6_settlement.py": "343f7855bc266fb801cd6aefea047b43754900cba49e649fe985c403a9a5909a"
   },
-  "accepted_files_sha256": "08462f48b79635d940835c720e04dd8af09826c3120c5d0332bb82fb9bbff834",
-  "baseline": "p0",
+  "accepted_files_sha256": "898bd32b9791bcca5b0ebda70f97ace088cf875b739bfa9aed98ea7b4bc896fa",
+  "baseline": "r6",
   "comparison": {
     ".gitattributes": {
       "accepted": null,
@@ -58,16 +75,16 @@
       "publication": "57cf6c2ce7ec9b9e2007e961bfa997388f0b2540b9b3b5c4443675e7c0176a38"
     },
     "README.md": {
-      "accepted": "80cea47eb6291ee49a11faff2f0d480ac04040ca24061a84443fe0b4bfeeddb7",
-      "publication": "21c336b200b65e6f26306990ebfa983fa52d30f61c06494714037a4faf1d781d"
+      "accepted": "dc01461cbc307b8d392430c71481598312101791bf48909d0a5cc3612594145f",
+      "publication": "ab48729c32e3732578b0f34425ebce5594da08fbf624ab7554b602f1ae60b155"
     },
     "SECURITY.md": {
       "accepted": null,
       "publication": "127452bb7ba824de7cacc657378c8e89b682672140fcb850099d55ed8d563e61"
     },
     "docs/ARCHITECTURE.md": {
-      "accepted": "4813b38a686579fef38de3933ae200670bb0d81053010634d53de46aca0ddf59",
-      "publication": "31ac2c360d229942bbc8fbc0d8c0437e4c46c887c657a79b66e084ad7c0cc400"
+      "accepted": "c2640b687675ede01d82a9144a67916ee6021e93b451e0ac31c969a7555084c6",
+      "publication": "33b7c2a8ead997d017fc68a57eea4aabcba6858901e8fe39b43a255fe84ce4f1"
     },
     "docs/BOOTSTRAP_REPORT.md": {
       "accepted": "efef4f272ec0a5e5eeb9e8726adfa59870c06783b0a2a803ddef9442a13e0358",
@@ -75,31 +92,39 @@
     },
     "docs/ERRATA.md": {
       "accepted": null,
-      "publication": "3584dd5082ea7b49f534ea09bc35395a797e3ba9e3eb03cc3cd093b8624c97a2"
+      "publication": "966be4dc65bd010fb88c520e66d1da97c8b94d62a3ba7933823e57f2e565ff61"
     },
     "docs/PHASE_0_CONTRACT.md": {
       "accepted": "15f61d102b4dcdd8bc0c342dbf4098dc634b1cbe978acb643d59103b8721b7eb",
       "publication": null
     },
+    "docs/R4-RECEIPT-CONSISTENCY-MATRIX.md": {
+      "accepted": "196ea08a85e2848be828aa4df1ecc323459b07798bd8d196bd60e3c3a21e36d0",
+      "publication": null
+    },
+    "docs/R6-EVIDENCE-PRESERVATION-CONTRACT.md": {
+      "accepted": "f719f7cbd65a48f68657cd92736174baa94a5a895093543e1722f67d33884b81",
+      "publication": "3531eed30ca786bafd3c952d64f867c5fd84a2f1c657291d0909ace9a93918bf"
+    },
     "docs/ROADMAP.md": {
       "accepted": null,
-      "publication": "2bb0cf9c45d19b484c4e49e2cd0cc61819e6f86c990220fca941b360982b86f9"
+      "publication": "6c07a106dce85050b04d3f5f97960f096f462f8c069615f7b8f3c08d8bae67ae"
     },
     "docs/TECHNICAL_DEBT.md": {
       "accepted": null,
-      "publication": "18bb369076c74ea92528fe71cfd8ba80c5b2affc3848964e8f52f4311d53c4e2"
+      "publication": "3d7ec95fa25f42a2f7719b48ee069e0d184536ee1a61978b0889c62f0187eab0"
     },
     "docs/THREAT_MODEL.md": {
-      "accepted": "13a080cb50d7926a90c0f5bffa7125415c7101387b0872225867eb03b2cefc84",
-      "publication": "060df238b81947ff071ac2b980d2f95c68ee6f78bb727b7e54022e415f2813a4"
+      "accepted": "2ebe182607251b929670e06b6ac693addf106e8bd802240d3e4ef5bd9447626f",
+      "publication": "07dd4acae7c9028505f5ef379b7c2d6368610bb0c77717d1e5bf502823a8329e"
     },
     "pyproject.toml": {
       "accepted": "387c78bd4444fed7f07150175ae59a0cce0d58b38990058100609c57af7ca415",
-      "publication": "67217f667940bca53b76f7e8c59bbf6625943e052d28b87733baf5070f2cb5ee"
+      "publication": "03a8740668737a7cd0b8fc508f9185a8d24b3bd811824f962a8e50822a9e48d3"
     },
     "tools/check_offline.py": {
       "accepted": null,
-      "publication": "435294ef1377f3164fc07dd67f561f5e748a36c813dc63c6accef77ffd49786e"
+      "publication": "5e16d475dd3723e64e1b9681f63d5597bef72880c0c393b364621f3713334b84"
     }
   },
   "digest_format": "SHA-256 of case-sensitive path-sorted UTF-8 lines: lowercase file digest, two spaces, relative POSIX path, LF. Self excluded from publication payload; the Git tree identifies every file.",
@@ -108,23 +133,27 @@
     ".github/workflows/offline.yml": "e9d6f5a9b3bd88c1f244055a7dcc6887700ad0cb906b2148b06df79205b1e417",
     ".gitignore": "3a4fe1ba947f7171368c34ba336b3ba45f68d31466e14a17078c6837cd704bd3",
     "LICENSE": "57cf6c2ce7ec9b9e2007e961bfa997388f0b2540b9b3b5c4443675e7c0176a38",
-    "README.md": "21c336b200b65e6f26306990ebfa983fa52d30f61c06494714037a4faf1d781d",
+    "README.md": "ab48729c32e3732578b0f34425ebce5594da08fbf624ab7554b602f1ae60b155",
     "SECURITY.md": "127452bb7ba824de7cacc657378c8e89b682672140fcb850099d55ed8d563e61",
     "aria/__init__.py": "24425e79a7c4a48ef3ea3035e4d5099dfbf7c61607b756e946fc846aa508d65d",
-    "aria/__main__.py": "69deef4f61c4228bcf6b6e5f4b0729a655c69cd3ed3febefe84dafd20c0ce00a",
+    "aria/__main__.py": "238eb54979b64eb969286d41ce184ea91847ab541c0ae7c46d835eadf48b8337",
     "aria/agents/__init__.py": "4a29554b728d5c01e4821c0b2f54911f29466af6bd37730711f372b820a78331",
     "aria/agents/music/__init__.py": "5c0934854167b1691946dc748ab4b356cdae0235f5c9aee153ba78c45b2c9f29",
     "aria/agents/technical/__init__.py": "cdf9db974d00448dacc14ccb1edb4d1337069e25102e981fd624bcf83e0e7fd0",
     "aria/agents/vehicle/__init__.py": "036d994e610508f7a21b84f9e8b7f21b7e0086cc5faa59d62d18b419bbb326ed",
     "aria/brain/__init__.py": "350b3a82493496dde5cb127c504968b02db2f221a2c1e3073f0d92f6c470e5a1",
+    "aria/brain/accounting.py": "e8b5916bff5b1f85dd1d51fc762c28ad82e65f4a3056711eedda8b5ec9e5a328",
     "aria/brain/fixture.py": "49df05640355811e332f7a6262f851725c2788217b734c19b513e3853fb9ea24",
-    "aria/brain/openai.py": "a23a749c709652aa8c634806cee46bea6f4ceb16a6b8253cd9fd106a0c9ab645",
-    "aria/brain/types.py": "34d54e671c05ea081fe0838656568e635c45182a461cc1eb0a7e86bcdce68bae",
+    "aria/brain/openai.py": "69d74a4d23f7fa6e31fef960ae8fcfc174d8debba9c989e833fc1b5fad458a78",
+    "aria/brain/replay.py": "277ec9c37ccc30a152d8a46e9134bee504d96c9bca152994ff9093f606752a0f",
+    "aria/brain/tool_usage.py": "f2fd7a5aa7e61abab66c19d8d843daccb44d7bf1caef5cdcb73b9f2ff5b9cef2",
+    "aria/brain/types.py": "f4a941f731ee0c15ce86266962cf22a3063625352dbcbf368ea50a2c26d358bc",
     "aria/core/__init__.py": "65c903cce71a6b8b1fd08f3359dd1bc396c70cdf5edab8447e673fb36fc413f4",
     "aria/core/config.py": "d06867254bf07139271e78a22e00aca73ff99e91a82bed065e2d54d3731bb7aa",
     "aria/core/identity.toml": "c5dcecd07086eb49274002667b71c8f411c4df6f93386140d4ae35d7c3381fbc",
-    "aria/core/runtime.py": "863bfa7c1b0b44074d98b8af85853dbd30e96045e876bda2fa014001220f32b7",
+    "aria/core/runtime.py": "8f99425d37dd63acb07a80b02df1be810aa73bb5736efb179ec37e5ec63d8894",
     "aria/governance/__init__.py": "f77098067b679fa16ce8bebebe826ba00cf07279eba617023ffd0a284c3c2ba2",
+    "aria/governance/budget.py": "b07308ad8b2936700f7aa7e7766dd98e9675703e2f6c4853e821196d6030adb4",
     "aria/governance/policy.py": "7c819467d32a5b5215eab4462a6efc4f51d0f6896c60c4923a19e62b70b00c40",
     "aria/memory/__init__.py": "6d1871e4b04252f111cbd47bb7b51cf311148d9c502d9e5713cb84244c721209",
     "aria/memory/contracts.py": "0451b75d4d848d2585c873082facc5469fab7bf2ccdeca412d1df0d250bb4aff",
@@ -134,22 +163,34 @@
     "aria/voice/__init__.py": "df4e0dc3c2fe12677a9515fda03c55b80e8bc8dcaabbf769f485057066f7d309",
     "config/aria.toml": "87ece4a6f4a87236787b1ccc57c33c186d44aa8c6ba5f48c49d8173b4998fb18",
     "data/.gitignore": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
-    "docs/ARCHITECTURE.md": "31ac2c360d229942bbc8fbc0d8c0437e4c46c887c657a79b66e084ad7c0cc400",
+    "docs/ARCHITECTURE.md": "33b7c2a8ead997d017fc68a57eea4aabcba6858901e8fe39b43a255fe84ce4f1",
     "docs/COMPONENT_MANIFEST.json": "bea5608c05aa78d24eb5a8992baceb0474b28352292add6d917ef7b8ba0ff367",
-    "docs/ERRATA.md": "3584dd5082ea7b49f534ea09bc35395a797e3ba9e3eb03cc3cd093b8624c97a2",
-    "docs/ROADMAP.md": "2bb0cf9c45d19b484c4e49e2cd0cc61819e6f86c990220fca941b360982b86f9",
-    "docs/TECHNICAL_DEBT.md": "18bb369076c74ea92528fe71cfd8ba80c5b2affc3848964e8f52f4311d53c4e2",
+    "docs/ERRATA.md": "966be4dc65bd010fb88c520e66d1da97c8b94d62a3ba7933823e57f2e565ff61",
+    "docs/R6-DECISION-PRECEDENCE-CONTRACT.md": "c2bf99e5c6df7bbd885bace98c5fdad52298bd534b58e779c591ff1734ce1661",
+    "docs/R6-EVIDENCE-PRESERVATION-CONTRACT.md": "3531eed30ca786bafd3c952d64f867c5fd84a2f1c657291d0909ace9a93918bf",
+    "docs/R6-RECEIPT-CONSISTENCY-MATRIX.md": "2433585c7179ce63b30790e4897cf918c1775287cb79ed0d8163aabc2ebf5d3e",
+    "docs/ROADMAP.md": "6c07a106dce85050b04d3f5f97960f096f462f8c069615f7b8f3c08d8bae67ae",
+    "docs/SETTLEMENT_EVIDENCE.md": "5391c45b1ff56cecbc2adca9c4ffc9a270a01c5a1094e11ed784315f9825456b",
+    "docs/TECHNICAL_DEBT.md": "3d7ec95fa25f42a2f7719b48ee069e0d184536ee1a61978b0889c62f0187eab0",
     "docs/THIRD_PARTY.md": "356bbe2746ccfddce19c0d7c776874a79a7dfa88d213232e82941cdbe56559bd",
-    "docs/THREAT_MODEL.md": "060df238b81947ff071ac2b980d2f95c68ee6f78bb727b7e54022e415f2813a4",
-    "pyproject.toml": "67217f667940bca53b76f7e8c59bbf6625943e052d28b87733baf5070f2cb5ee",
+    "docs/THREAT_MODEL.md": "07dd4acae7c9028505f5ef379b7c2d6368610bb0c77717d1e5bf502823a8329e",
+    "pyproject.toml": "03a8740668737a7cd0b8fc508f9185a8d24b3bd811824f962a8e50822a9e48d3",
     "tests/__init__.py": "d4b60994df0bfcee55e80a66b93310894c18ae1f971af0a2d8dffa52f33fa989",
+    "tests/fixture_binding.py": "a0e7a089abdd2ae301a5a9075258116a888a688c8169d065831af2b3ef862e9e",
     "tests/run_offline.py": "d49d14d77367d1227066a65fcb15770c366739a2737042e1ea93b0a8d2f5bebc",
     "tests/test_boundaries.py": "5cd8ad0009af95e50827ea5cc6b02d03e2676636b1c4ef8bec6bb8b27ba21cd5",
-    "tests/test_core.py": "4c73ebbc1ab706bada65c354a8f40966077c51ba5124438493f21185e1d3ef59",
-    "tests/test_provider.py": "014db9cb71791ca9119e2385b437f499f64885e86270fac56a7a526b3ebba585",
-    "tests/test_r2_memory.py": "0711b0aec1ddc915a77c48b8592228a627ecd946a43cabf77508ce744955b616",
-    "tests/test_r2_responses.py": "e62b411fab08086f6d6f5b9363128ca047043328bfedfccab94460762db0f9df",
-    "tools/check_offline.py": "435294ef1377f3164fc07dd67f561f5e748a36c813dc63c6accef77ffd49786e"
+    "tests/test_core.py": "9b44426c62fb2a577f99b5fc2d15e358876e247fadb21ee32af4f3c6b029e2ed",
+    "tests/test_p1a_budget.py": "ee2b06a691fc161807d82030204fd5a6b4a572fec31123090cfcf6854cc968e1",
+    "tests/test_p1a_integrity.py": "1fcddd66594e6a930dc23adb72d1d3495d4baaf83700b472a2f46ebfe15329f4",
+    "tests/test_p1c_preflight.py": "9a59e639a091aa135fc59545039621a7c514bab0d4c6d908c9555ef07b50ca68",
+    "tests/test_p1c_quality.py": "322ff9d9658fa563027cc6305054050f4b87bef76091b6b34636796160edd176",
+    "tests/test_p1c_settlement.py": "07768e5a4f984a84b4c94cbab7f0ef8bf70848cc786f0a326c36496b3c21ae49",
+    "tests/test_provider.py": "5912c5047938ff57db3f9bf4c6560ec00ea9d9da4b07aefb4b1309128f998d9c",
+    "tests/test_r2_memory.py": "effe42e81673ed4ae5b19d81791e767c0a6ff9a65405b9581efd69f541cf30ca",
+    "tests/test_r2_responses.py": "f6de216a7b9efae8d3b363a2cb3975fd3b61e59090553376cbf135e2ffbe7694",
+    "tests/test_r4_settlement.py": "b2975ba93521e06463143077d7b5d0cffb184152c0070651f97898fc59cd3237",
+    "tests/test_r6_settlement.py": "343f7855bc266fb801cd6aefea047b43754900cba49e649fe985c403a9a5909a",
+    "tools/check_offline.py": "5e16d475dd3723e64e1b9681f63d5597bef72880c0c393b364621f3713334b84"
   },
-  "publication_payload_sha256_excluding_this_manifest": "9f287d574693053d6534aea6971e40f4bbda013eb8b5fc049dce8aee89e33d63"
+  "publication_payload_sha256_excluding_this_manifest": "7b04a6368adeccdfe53e5563f301ab8ee53a9fb4acaac349c645d288c7e8b0c1"
 }

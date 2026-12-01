@@ -1,6 +1,7 @@
 """Memory authority at submission, transport handoff and commit on one event loop."""
 import asyncio
 import unittest
+from tests.fixture_binding import WiredFixtureCase
 from unittest.mock import AsyncMock
 
 from aria.brain.types import ProviderError
@@ -18,7 +19,7 @@ class Gate:
         await self.release.wait()
 
 
-class MemoryAuthorityTests(unittest.IsolatedAsyncioTestCase):
+class MemoryAuthorityTests(WiredFixtureCase):
     def setUp(self):
         self.key_gate = None
         self.post_gate = None
@@ -27,7 +28,7 @@ class MemoryAuthorityTests(unittest.IsolatedAsyncioTestCase):
         keys, transport = AsyncMock(), AsyncMock()
         keys.read.side_effect = self.read_key
         transport.post.side_effect = self.post
-        self.rt = Runtime(Capabilities(ProviderName.OPENAI, True, MemoryMode.SESSION),
+        self.rt = self.fixture_runtime(Capabilities(ProviderName.OPENAI, True, MemoryMode.SESSION),
                           credentials=keys, transport=transport)
         self.rt.start()
         self.addCleanup(self.rt.close)
@@ -44,7 +45,7 @@ class MemoryAuthorityTests(unittest.IsolatedAsyncioTestCase):
             await self.post_gate.wait()
         if self.connection_fails:
             raise ConnectionError("fixture")
-        return {"status": "completed", "output": [{"type": "message", "status": "completed",
+        return {"model": "gpt-6-luna", "status": "completed", "output": [{"type": "message", "status": "completed",
                 "role": "assistant", "content": [{"type": "output_text", "text": "answer " + texts[-1]}]}]}
 
     async def start_blocked(self, text, gate):

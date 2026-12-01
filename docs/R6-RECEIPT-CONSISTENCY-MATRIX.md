@@ -1,0 +1,15 @@
+# Offline receipt consistency matrix · revision 6
+
+| Field | Compatible for settlement | Unresolved or conflicting evidence |
+|---|---|---|
+| Completed response, model and visible final answer | Exact local model, completed envelope/messages and valid nonblank final text. | Wrong or missing model, incomplete, refused, malformed, empty or ambiguous final answer reject structurally. |
+| Output part provenance, including earlier phases | Every annotations field omitted or explicitly an empty array. | Any nonempty list, container citation, unknown category, malformed member, null or non-list is insufficient. A separate definite contradiction takes precedence. |
+| Base usage and totals | Nonnegative JSON integer counts, disjoint input subsets, reasoning within output, consistent total and known context cap. | Malformed or inconsistent known counts reject structurally. Absent/null usage is insufficient after independent contradictions are evaluated. |
+| Submitted and returned ceilings | Transmitted local limit applies. An omitted/null returned ceiling adds no restriction. Valid integer ceilings both apply. | A validated visible answer contradicts zero under either bound, independently of usage. Known output above a numeric bound contradicts it. Boolean, negative, floating point and other malformed returned limits are insufficient. The historical hard-cap structural check precedes semantic checks. |
+| Reported usage versus exchange | Nonempty input and visible output have positive input and positive nonreasoning output, respectively, when known. | Zero input for nonempty submitted text or all output classified as hidden reasoning contradict the exchange. |
+| Tool choice and effective tools | Effective tools explicitly empty. None, auto or omission of tool choice in the historical projection. | Recognizable mandatory invocation contradicts a completed tool-free answer. Unrecognized, conditional or malformed choice and missing/nonempty tools are insufficient in the absence of stronger evidence. See the decision contract for restricted lists. |
+| Hosted activity and access program | Explicit null access program and complete zero-valued supported web/image accounting. | Missing, unknown, partial or positive activity or program prevents settlement. Malformed known counters reject structurally. These aggregates cannot price a container citation. |
+| Price authority and service tier | Exact approved default text tariff; disjoint token categories and one output rate inclusive of reasoning. | Unknown tier, provenance or charge retains the entire reserve. Unknown cache-write duration uses the higher approved write rate. |
+| Grant and reservation | Local active approval, sufficient headroom, exact unused grant, committed handoff and matched receipt. | Deny pre-handoff admission or keep the consumed grant and reserve. Exact denied replay preserves the prior ledger snapshot. |
+
+The ordered contract defines the caller, session, monetary, durable and diagnostic effects. [Decision contract](R6-DECISION-PRECEDENCE-CONTRACT.md) · [Evidence preservation](R6-EVIDENCE-PRESERVATION-CONTRACT.md)

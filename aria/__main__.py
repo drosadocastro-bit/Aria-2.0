@@ -1,10 +1,11 @@
 import argparse
 import asyncio
+import json
 from pathlib import Path
 import sys
 from typing import TextIO
 
-from aria.brain.types import MAX_INPUT_CHARS, ProviderError
+from aria.brain.types import MAX_INPUT_CHARS, ErrorCode, ProviderError
 from aria.core.config import Capabilities, ConfigError, MemoryMode
 from aria.core.runtime import Runtime
 
@@ -13,7 +14,7 @@ def printable(text: str) -> str:
     return "".join(c if c.isprintable() or c == "\n" else " " for c in text)
 
 
-async def terminal(runtime: Runtime, source: TextIO, sink: TextIO) -> None:
+async def terminal(runtime: Runtime, source: TextIO, sink: TextIO, *, diagnostics: TextIO | None = None) -> None:
     runtime.start()
     try:
         print(f"{runtime.identity.name} | {runtime.state.provider.value} | {runtime.state.health.value}",
@@ -47,7 +48,14 @@ async def terminal(runtime: Runtime, source: TextIO, sink: TextIO) -> None:
                     answer = await runtime.converse(text)
                     print(printable(answer.text), file=sink)
                 except ProviderError as exc:
-                    print(f"Request failed ({exc.code.value}).", file=sink)
+                    code = exc.code.value if type(exc.code) is ErrorCode else ErrorCode.FAILURE.value
+                    if diagnostics is not None:
+                        print(json.dumps({"event":"provider_error","code":code}), file=diagnostics)
+                    print(f"Request failed ({code}).", file=sink)
+                except asyncio.CancelledError:
+                    if diagnostics is not None:
+                        print(json.dumps({"event":"provider_cancelled"}), file=diagnostics)
+                    raise
     finally:
         runtime.close()
 
