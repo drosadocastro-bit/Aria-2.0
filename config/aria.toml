@@ -1,0 +1,8 @@
+[capabilities]
+provider = "fixture"
+cloud_authorized = false
+memory = "OFF"
+persistent_memory = false
+voice = false
+agent_execution = false
+external_actions = false

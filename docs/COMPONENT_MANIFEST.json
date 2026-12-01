@@ -1,0 +1,408 @@
+{
+  "task": "ARIA-2.0-P0-BOOTSTRAP-001",
+  "date": "2026-11-28",
+  "digest_basis": "SHA-256 of the complete unmodified source blob before selection. Each selected published file also matched the blob object ID in the pinned Git tree. No original upstream file is vendored. A destination on a REFERENCE_ONLY row identifies independent ARIA work.",
+  "repositories": {
+    "JOI": {
+      "url": "https://github.com/drosadocastro-bit/JOI",
+      "commit": "e7d8c7166ac4e0d44e01a6d1db08c6eeede3a8f8",
+      "license": "No license grant identified in pinned tree names, README, reviewed code or searched non-benchmark documentation. Reconfirm rights before copying or adapting code.",
+      "attribution": "Provenance recorded. Attribution requirements for any future code reuse remain unresolved.",
+      "readme_sha256": "b8c8a058222b762842893e4dd04bfc9de438416226a81178855f1ab92d2aba83"
+    },
+    "Project-Aria": {
+      "url": "https://github.com/drosadocastro-bit/Project-Aria",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "license": "MIT declared in pinned README.md lines 457–459. No standalone license file found at this revision.",
+      "attribution": "Credit Project-Aria and preserve the MIT permission and warranty notice for copies or substantial portions. See docs/THIRD_PARTY.md.",
+      "readme_sha256": "0c4ea7f521f476b3ce993e223bfd7a33a11c439506e87db9a79f6f225c78d552"
+    }
+  },
+  "components": [
+    {
+      "component": "Episodic memory",
+      "source_repository": "https://github.com/drosadocastro-bit/JOI",
+      "commit": "e7d8c7166ac4e0d44e01a6d1db08c6eeede3a8f8",
+      "sources": [
+        {
+          "path": "memory/memory_store.py",
+          "sha256": "a307924201b9f161fb3bc36d6d3146ca35dbd872b928dbff5e7d484d66f89b31",
+          "git_blob": "65faf173f0513423c9a3ec8313a76b8e6228111f"
+        }
+      ],
+      "selection": "EpisodicMemoryStore.append_exchange/correct_turn/forget_turn",
+      "destination": "aria/memory/contracts.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "No license grant identified in pinned tree names, README, reviewed code or searched non-benchmark documentation. Reconfirm rights before copying or adapting code.",
+      "attribution": "Provenance recorded. Attribution requirements for any future code reuse remain unresolved.",
+      "limitations": "SQLite logical policies leave historical records; ARIA has only a storage protocol.",
+      "validation": "Review deletion semantics and at-rest protection with synthetic records at Phase 3."
+    },
+    {
+      "component": "Volatile session history",
+      "source_repository": "https://github.com/drosadocastro-bit/JOI",
+      "commit": "e7d8c7166ac4e0d44e01a6d1db08c6eeede3a8f8",
+      "sources": [
+        {
+          "path": "memory/session_memory.py",
+          "sha256": "dfd87cc30eca5fa50ef740a6ea57f3b47bd76b231df6ca42d6a2fbd2a4029e70",
+          "git_blob": "407da5a7d148c0971ca0a9fb01942d85835dc11c"
+        }
+      ],
+      "selection": "SessionMemory.snapshot/reset",
+      "destination": "aria/memory/session.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "No license grant identified in pinned tree names, README, reviewed code or searched non-benchmark documentation. Reconfirm rights before copying or adapting code.",
+      "attribution": "Provenance recorded. Attribution requirements for any future code reuse remain unresolved.",
+      "limitations": "ARIA owns its bounded complete exchanges, OFF transition and generation counter.",
+      "validation": "Check byte-independent character and turn budgets, OFF and concurrent generation changes."
+    },
+    {
+      "component": "Compact memory and structured candidates",
+      "source_repository": "https://github.com/drosadocastro-bit/JOI",
+      "commit": "e7d8c7166ac4e0d44e01a6d1db08c6eeede3a8f8",
+      "sources": [
+        {
+          "path": "memory/compact_memory.py",
+          "sha256": "08fe019ae373cac34096f7e44a2758886d62e311f919e50bc97bd2c349b29441",
+          "git_blob": "91fa31103119a5b1db39c5435c12dea66ab0458b"
+        }
+      ],
+      "selection": "parse_model_candidate; ModelCompactMemoryManager.update",
+      "destination": "aria/memory/contracts.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "No license grant identified in pinned tree names, README, reviewed code or searched non-benchmark documentation. Reconfirm rights before copying or adapting code.",
+      "attribution": "Provenance recorded. Attribution requirements for any future code reuse remain unresolved.",
+      "limitations": "Source policy revisions and candidate acceptance need durable provenance. No worker is registered.",
+      "validation": "Reject stale, unsupported and unapproved claims before any store is accepted."
+    },
+    {
+      "component": "Graph memory and controlled retrieval",
+      "source_repository": "https://github.com/drosadocastro-bit/JOI",
+      "commit": "e7d8c7166ac4e0d44e01a6d1db08c6eeede3a8f8",
+      "sources": [
+        {
+          "path": "memory/graph_memory.py",
+          "sha256": "c38bb1cf80d744852756afacd042a760d33bfa2a9f081ada4cd1cf1693024a3e",
+          "git_blob": "aa278f4ff812404058fd57c2182d23525944073a"
+        },
+        {
+          "path": "memory/graph_retrieval.py",
+          "sha256": "680709d9707c0ca29b7a0a7eb04730c0c6bc037e1b45744fb4ebaf5704fc41c7",
+          "git_blob": "2c6dd16419a381324c8b9a8fe997d3a2eb247bd6"
+        },
+        {
+          "path": "memory/contextual_retrieval.py",
+          "sha256": "99ccbd31ecf776de65b1759a22d83e396c935f2c13df3e2f09ae9e264077e36f",
+          "git_blob": "c963fd083cec07d28d4170af9f2c3567e4f12a5c"
+        }
+      ],
+      "selection": "EffectiveGraphBuilder.build; PersonalizedPageRank.rank; ContextualRetrievalApproval.consume",
+      "destination": "aria/memory/contracts.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "No license grant identified in pinned tree names, README, reviewed code or searched non-benchmark documentation. Reconfirm rights before copying or adapting code.",
+      "attribution": "Provenance recorded. Attribution requirements for any future code reuse remain unresolved.",
+      "limitations": "Graph scoring and policy-filtered retrieval exist upstream. ARIA exposes a future read contract only.",
+      "validation": "Require source eligibility, revocation and human approval before contextual inclusion."
+    },
+    {
+      "component": "Provider abstraction",
+      "source_repository": "https://github.com/drosadocastro-bit/JOI",
+      "commit": "e7d8c7166ac4e0d44e01a6d1db08c6eeede3a8f8",
+      "sources": [
+        {
+          "path": "memory/summarizer_provider.py",
+          "sha256": "fa78fbac2097bfabeadea2c803e828bc877fdcd47fb1df21a5d55acd658b018e",
+          "git_blob": "0b6d4ba6359f22c782a125c3d5d81b823cf62e5a"
+        },
+        {
+          "path": "brain/cloud_llm.py",
+          "sha256": "0f72cff771393b1a064a7a30078e657a43d3b307842b27c32fac606d2516d8be",
+          "git_blob": "2fc4cd5bd96857b4462df83444ad49ef78c9bfc4"
+        }
+      ],
+      "selection": "SummarizerProvider.health/generate; CloudBrain.chat",
+      "destination": "aria/brain/types.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "No license grant identified in pinned tree names, README, reviewed code or searched non-benchmark documentation. Reconfirm rights before copying or adapting code.",
+      "attribution": "Provenance recorded. Attribution requirements for any future code reuse remain unresolved.",
+      "limitations": "The implemented interface is for summaries. The upstream cloud chat class is a placeholder.",
+      "validation": "Test ARIA's conversation protocol, health, request bounds and typed failures."
+    },
+    {
+      "component": "OpenAI Responses adapter",
+      "source_repository": "https://github.com/drosadocastro-bit/JOI",
+      "commit": "e7d8c7166ac4e0d44e01a6d1db08c6eeede3a8f8",
+      "sources": [
+        {
+          "path": "brain/openai_compact_provider.py",
+          "sha256": "0b0bfd8c583e2ca3d48b19e23b45c337ceb6660109cb10cd76e44b0ca9e96bc2",
+          "git_blob": "c5c7d29d77c6762c90364940107c0157291dd5a8"
+        }
+      ],
+      "selection": "OpenAICompactSummarizerProvider.generate",
+      "destination": "aria/brain/openai.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "No license grant identified in pinned tree names, README, reviewed code or searched non-benchmark documentation. Reconfirm rights before copying or adapting code.",
+      "attribution": "Provenance recorded. Attribution requirements for any future code reuse remain unresolved.",
+      "limitations": "Upstream targets compact artifacts. ARIA builds its own stateless request using the official schema.",
+      "validation": "Inspect exact mock request, store flag, no retries, bounded response and secret handling."
+    },
+    {
+      "component": "Kokoro and ElevenLabs voice routing",
+      "source_repository": "https://github.com/drosadocastro-bit/JOI",
+      "commit": "e7d8c7166ac4e0d44e01a6d1db08c6eeede3a8f8",
+      "sources": [
+        {
+          "path": "voice/voice_router.py",
+          "sha256": "7a6d0891c0cbefb435983d388c4c172c215b1cc8ff1579c7fe83a94c70a4834c",
+          "git_blob": "95f2cf16e1e24a79be68526d0a9b7abcd7be87fc"
+        },
+        {
+          "path": "voice/kokoro_worker.py",
+          "sha256": "2a606555291177bf42710a3edb19a0ec79ca8e96c44989b3bc49ae9a32336632",
+          "git_blob": "93a157845d4a1e8155b7079041c84d1bcc896714"
+        },
+        {
+          "path": "voice/elevenlabs_tts.py",
+          "sha256": "f2c82bc7be412e49a752303aff159612d3a750d4c67bc2ff7c4b09a862f6ae18",
+          "git_blob": "82b57698472adf29b4aa2decf30f0a76147ba7f9"
+        }
+      ],
+      "selection": "KokoroVoiceRouter; ElevenLabsVoiceProvider; kokoro_worker.main",
+      "destination": null,
+      "classification": "DEFER",
+      "license": "No license grant identified in pinned tree names, README, reviewed code or searched non-benchmark documentation. Reconfirm rights before copying or adapting code.",
+      "attribution": "Provenance recorded. Attribution requirements for any future code reuse remain unresolved.",
+      "limitations": "Local synthesis needs a worker and model. Online speech transfers text and has its own authorization boundary.",
+      "validation": "Phase 2 requires offline fixtures, independent credentials, explicit cloud gate and consent."
+    },
+    {
+      "component": "Orchestration and runtime privacy controls",
+      "source_repository": "https://github.com/drosadocastro-bit/JOI",
+      "commit": "e7d8c7166ac4e0d44e01a6d1db08c6eeede3a8f8",
+      "sources": [
+        {
+          "path": "core/orchestrator.py",
+          "sha256": "7b395754d33f2383755d103770f80c623e5511907ae11dd0407f819dc3802b9a",
+          "git_blob": "89fe12d859076148dc3bb3fcf42f276616cf443e"
+        },
+        {
+          "path": "core/state.py",
+          "sha256": "81ab6fd35127d0a2f512c5c73f1daa3ffc6a926483f84973836bf102ec506133",
+          "git_blob": "67c5dc9cd7ed549d2578bd3a4821fb5ff380be29"
+        }
+      ],
+      "selection": "JoiOrchestrator.chat/set_runtime_state/close; JoiState",
+      "destination": "aria/core/runtime.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "No license grant identified in pinned tree names, README, reviewed code or searched non-benchmark documentation. Reconfirm rights before copying or adapting code.",
+      "attribution": "Provenance recorded. Attribution requirements for any future code reuse remain unresolved.",
+      "limitations": "Upstream ties its identity, stores, voice and provider to a different runtime.",
+      "validation": "Inspect ARIA-only imports and exercise startup, memory transitions, degradation and shutdown."
+    },
+    {
+      "component": "Credential protection",
+      "source_repository": "https://github.com/drosadocastro-bit/JOI",
+      "commit": "e7d8c7166ac4e0d44e01a6d1db08c6eeede3a8f8",
+      "sources": [
+        {
+          "path": "security/credential_provider.py",
+          "sha256": "e04176f31483af228692297708a853e59a9d7655375a4fe55624bc05c4a7fa06",
+          "git_blob": "2e7cdcc56c90b03d2b4d80e62eb4741a90cb013a"
+        }
+      ],
+      "selection": "DpapiCredentialStore; CredentialProvider",
+      "destination": "aria/security/credentials.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "No license grant identified in pinned tree names, README, reviewed code or searched non-benchmark documentation. Reconfirm rights before copying or adapting code.",
+      "attribution": "Provenance recorded. Attribution requirements for any future code reuse remain unresolved.",
+      "limitations": "JOI's Windows user scope and service namespace belong to JOI. No operating-system backend ships here.",
+      "validation": "Validate injected fixture lookups and gate ordering. Independently review per-platform secret handling."
+    },
+    {
+      "component": "Audio intelligence and genre classification",
+      "source_repository": "https://github.com/drosadocastro-bit/Project-Aria",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "sources": [
+        {
+          "path": "core/audio_intelligence.py",
+          "sha256": "12bbde4639f0d72fd0876db32dc7cdec21937bd0a4ed51e543b00ae09f22c032",
+          "git_blob": "97b721d50a03e800a5d6146e1a7eaa3146fcc024"
+        },
+        {
+          "path": "core/genre_classifier.py",
+          "sha256": "9e91534bb09ed08e9a82de282d2995375d69d5f2e0b06d5f56cde9c87563d02d",
+          "git_blob": "f73173e6879d44cb6d95ec6dbe9358d528c77e1c"
+        }
+      ],
+      "selection": "GenreEQMapper.get_eq_hybrid; GenreClassifier.predict_with_confidence",
+      "destination": "aria/agents/music/__init__.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "MIT declared in pinned README.md lines 457–459. No standalone license file found at this revision.",
+      "attribution": "Credit Project-Aria and preserve the MIT permission and warranty notice for copies or substantial portions. See docs/THIRD_PARTY.md.",
+      "limitations": "Optional classifiers, audio input and dependency/model quality remain unverified.",
+      "validation": "Use synthetic waveforms, labelled holdouts and abstention metrics before integration."
+    },
+    {
+      "component": "Personalized music learning",
+      "source_repository": "https://github.com/drosadocastro-bit/Project-Aria",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "sources": [
+        {
+          "path": "core/personal_retrain.py",
+          "sha256": "2b3d8a7b54acfafcd0a5a5fca3618fe7770fdb5a291fde6e797e4946b3d42e6c",
+          "git_blob": "6622903b1941e2dfa3af9ee008e58b8f54a8f424"
+        },
+        {
+          "path": "core/active_learning.py",
+          "sha256": "265cbe6f8dc18a27107e394e6573f2f934f1dd7f99881fcb2c3c6dbc7e6eb6d7",
+          "git_blob": "dfece354d2e3817ff5721667cdda14888048750b"
+        },
+        {
+          "path": "core/listener_profile.py",
+          "sha256": "50bacd744a2087d825502d7d9116f3d6718a38d91076262968d79b477e3c498c",
+          "git_blob": "a99c5813912a3f681800e038728a346569d5f406"
+        }
+      ],
+      "selection": "PersonalModelTrainer.train_personal_model; ActiveLearningMonitor; ListenerProfile",
+      "destination": null,
+      "classification": "DEFER",
+      "license": "MIT declared in pinned README.md lines 457–459. No standalone license file found at this revision.",
+      "attribution": "Credit Project-Aria and preserve the MIT permission and warranty notice for copies or substantial portions. See docs/THIRD_PARTY.md.",
+      "limitations": "Source contains feedback and retraining workflows. Training scores do not establish generalization; profiles excluded.",
+      "validation": "Require consent, separated training/holdout data, deletion tests and an independent decision."
+    },
+    {
+      "component": "Auto EQ confidence floor",
+      "source_repository": "https://github.com/drosadocastro-bit/Project-Aria",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "sources": [
+        {
+          "path": "auto_eq.py",
+          "sha256": "3dc391f45aa52f74752be10b08664635aae871b724ae55c4e22ea6b2c8bf6bd1",
+          "git_blob": "5b6edd3630f8b0b63fb9931c1708af72e3d7f872"
+        }
+      ],
+      "selection": "enforce_confidence_floor (lines 910–919) → recommend_preset",
+      "destination": "aria/agents/music/__init__.py",
+      "classification": "ADAPT",
+      "license": "MIT declared in pinned README.md lines 457–459. No standalone license file found at this revision.",
+      "attribution": "Credit Project-Aria and preserve the MIT permission and warranty notice for copies or substantial portions. See docs/THIRD_PARTY.md.",
+      "limitations": "Recovered decision only. Low or invalid confidence leads to abstention. No device selection, Spotify or adjustment loop.",
+      "validation": "Test equality at threshold, invalid confidence or floor, blank preset and low-confidence abstention."
+    },
+    {
+      "component": "OBD-II telemetry",
+      "source_repository": "https://github.com/drosadocastro-bit/Project-Aria",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "sources": [
+        {
+          "path": "core/obd_integration.py",
+          "sha256": "1fa5560974ac406d04a1af07c9da944fbc61ff18486ad7f56adc7dc8097f0d39",
+          "git_blob": "e610977657c8cea8cd1a13623bf40c016b04f54d"
+        }
+      ],
+      "selection": "OBDMonitor.get_live_data/get_dtc_codes",
+      "destination": "aria/agents/vehicle/__init__.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "MIT declared in pinned README.md lines 457–459. No standalone license file found at this revision.",
+      "attribution": "Credit Project-Aria and preserve the MIT permission and warranty notice for copies or substantial portions. See docs/THIRD_PARTY.md.",
+      "limitations": "Port discovery and live OBD queries are outside bootstrap. Freshness uses a common monotonic clock.",
+      "validation": "Test read-only synthetic samples, including missing, negative and non-finite values."
+    },
+    {
+      "component": "Vehicle state management",
+      "source_repository": "https://github.com/drosadocastro-bit/Project-Aria",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "sources": [
+        {
+          "path": "core/state_manager.py",
+          "sha256": "d71c54e497bae0ceb31a87eaed7d0b76f23264377d8bb8f70a6158035e7d7a95",
+          "git_blob": "bd18db1449d93d3cb394ee395dba42af696b0637"
+        }
+      ],
+      "selection": "StateManager.get_current_state; initial PARKED state",
+      "destination": "aria/agents/vehicle/__init__.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "MIT declared in pinned README.md lines 457–459. No standalone license file found at this revision.",
+      "attribution": "Credit Project-Aria and preserve the MIT permission and warranty notice for copies or substantial portions. See docs/THIRD_PARTY.md.",
+      "limitations": "The source permits PARKED at startup. ARIA recognizes UNKNOWN, MOVING and STATIONARY and grants no actions.",
+      "validation": "Reject stale/future timestamps, missing speed and invalid numbers. Never infer parked from zero speed."
+    },
+    {
+      "component": "Response validation",
+      "source_repository": "https://github.com/drosadocastro-bit/Project-Aria",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "sources": [
+        {
+          "path": "core/response_validator.py",
+          "sha256": "576039e5aed66ccf464058eaa803b7e3fe873a934bbd23f66a1e57687f4bde54",
+          "git_blob": "b78492387ded6fcb33a1d45577bc466f730da0b1"
+        }
+      ],
+      "selection": "ResponseValidator.validate_response",
+      "destination": null,
+      "classification": "DEFER",
+      "license": "MIT declared in pinned README.md lines 457–459. No standalone license file found at this revision.",
+      "attribution": "Credit Project-Aria and preserve the MIT permission and warranty notice for copies or substantial portions. See docs/THIRD_PARTY.md.",
+      "limitations": "PARKED/GARAGE bypass driving-specific restrictions upstream. No in-vehicle dialogue mode is enabled.",
+      "validation": "Validate response restrictions with uncertain state and independent human-factors review before vehicle use."
+    },
+    {
+      "component": "DSP control",
+      "source_repository": "https://github.com/drosadocastro-bit/Project-Aria",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "sources": [
+        {
+          "path": "core/dsp_controller.py",
+          "sha256": "9b63e5f5db242509e85fb71b670bec58f769d48e9eb6bf1f83a04deb8f59032c",
+          "git_blob": "689074355c122ecebdb473d5ef8763a14215756d"
+        }
+      ],
+      "selection": "B2AudioDSP.set_preset; B2AndroidController; DSPController",
+      "destination": null,
+      "classification": "DEFER",
+      "license": "MIT declared in pinned README.md lines 457–459. No standalone license file found at this revision.",
+      "attribution": "Credit Project-Aria and preserve the MIT permission and warranty notice for copies or substantial portions. See docs/THIRD_PARTY.md.",
+      "limitations": "Serial and Android/ADB actuation excluded, including guessing device-specific frames.",
+      "validation": "Any future hardware actuation needs independent protocol validation, safe state and human authority."
+    },
+    {
+      "component": "NIC/RAG integration contract",
+      "source_repository": "https://github.com/drosadocastro-bit/Project-Aria",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "sources": [
+        {
+          "path": "aria.py",
+          "sha256": "0f58481cd3b23ad9ebbc27c1700b8f1191fdbd6b7357f605c874606aef1c3d3d",
+          "git_blob": "ae1ab15b0431fc4160de81b29c5149c05d8afbde"
+        }
+      ],
+      "selection": "query_nic_for_context; optional backend.nova_text_handler import",
+      "destination": "aria/agents/technical/__init__.py",
+      "classification": "REFERENCE_ONLY",
+      "license": "MIT declared in pinned README.md lines 457–459. No standalone license file found at this revision.",
+      "attribution": "Credit Project-Aria and preserve the MIT permission and warranty notice for copies or substantial portions. See docs/THIRD_PARTY.md.",
+      "limitations": "Optional bridge only. Corpus, index, NIC runtime and provenance are unavailable here.",
+      "validation": "Use source-labelled passages, missing-evidence abstention and untrusted-corpus tests before integration."
+    }
+  ],
+  "experimental_work": [
+    {
+      "name": "Decay",
+      "status": "Future experimental protocol only. No recovered implementation.",
+      "destination": "aria/memory/contracts.py"
+    },
+    {
+      "name": "Dreaming",
+      "status": "Future experimental protocol only. No recovered implementation.",
+      "destination": "aria/memory/contracts.py"
+    },
+    {
+      "name": "Bounded RSI",
+      "status": "Future experimental protocol only. No recovered implementation.",
+      "destination": "aria/memory/contracts.py"
+    }
+  ]
+}

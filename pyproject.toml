@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aria-independent-core"
+version = "0.1.0"
+description = "ARIA 2.0 frozen offline foundation"
+requires-python = ">=3.11"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE", "docs/THIRD_PARTY.md"]
+
+[project.scripts]
+aria = "aria.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["aria", "aria.*"]
+
+[tool.setuptools.package-data]
+"aria.core" = ["identity.toml"]
