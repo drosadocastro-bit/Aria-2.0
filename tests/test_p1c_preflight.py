@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 import shutil
 import tempfile
 import time
@@ -18,6 +19,7 @@ from aria.brain.types import ErrorCode, Message, ProviderError, Request
 from aria.core.config import Capabilities, ConfigError, ProviderName
 from aria.core.runtime import Runtime
 from aria.security.credentials import Service
+from tests.governed_async_fixtures import ProviderClock, at_barrier, capture_diagnostics, check_diagnostics
 from tests.test_p1a_integrity import counts, response
 
 CFG = Capabilities(ProviderName.OPENAI, True)
@@ -231,33 +233,70 @@ class GovernedTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(ValueError):self.ledger.issue(a.authorization_id)
 
     async def test_governed_cancel_timeout_and_close_on_both_sides(self):
-        for kind in ("cancel","timeout","close","revoke"):
-            for stage in ("read","post"):
-                with self.subTest(kind=kind,stage=stage):
-                    a=replace(self.approval,authorization_id=str(uuid4()));self.ledger.approve(a)
-                    sim=self.Replay(json.dumps(receipt()).encode());entered,release=asyncio.Event(),asyncio.Event()
-                    original=getattr(self.Replay,stage)
-                    async def paused(instance,*args,**kwargs):
-                        entered.set();await release.wait()
-                        return await original(instance,*args,**kwargs)
-                    x=self.Execution(self.ledger,self.ledger.issue(a.authorization_id))
-                    with patch.object(self.Replay,stage,paused):
-                        rt=Runtime(CFG,credentials=sim,transport=sim,execution=x);rt.start()
-                        co=(OpenAIResponses(CFG,sim,sim,execution=x,timeout=.1).converse(REQ) if kind=="timeout"
-                            else rt.converse("private-fixture-input"))
-                        task=asyncio.create_task(co);await asyncio.wait_for(entered.wait(),2)
-                        if kind=="cancel":task.cancel()
-                        if kind=="close":rt.close();release.set()
-                        if kind=="revoke":self.ledger.revoke(a.authorization_id);release.set()
-                        if kind=="revoke" and stage=="post":await task
-                        else:
-                            with self.assertRaises((asyncio.CancelledError,ProviderError,RuntimeError)):
-                                await task
+        for kind in ("cancel", "timeout", "close", "revoke"):
+            for stage in ("read", "post"):
+                with self.subTest(kind=kind, stage=stage):
+                    approval = replace(self.approval, authorization_id=str(uuid4()))
+                    self.ledger.approve(approval)
+                    sim = self.Replay(json.dumps(receipt()).encode())
+                    entered = asyncio.get_running_loop().create_future()
+                    release = asyncio.Event()
+                    original = getattr(self.Replay, stage)
+
+                    async def paused(instance, *args, **kwargs):
+                        entered.set_result(None)
+                        await release.wait()
+                        return await original(instance, *args, **kwargs)
+
+                    execution = self.Execution(self.ledger, self.ledger.issue(approval.authorization_id))
+                    rt = Runtime(CFG, credentials=sim, transport=sim, execution=execution)
+                    rt.start()
+                    clock = ProviderClock()
+                    try:
+                        with patch.object(self.Replay, stage, paused), clock.install():
+                            if kind == "timeout":
+                                adapter = OpenAIResponses(CFG, sim, sim, execution=execution, timeout=.1)
+                                operation = adapter.converse(REQ)
+                            else:
+                                operation = rt.converse("private-fixture-input")
+
+                            async with at_barrier(operation, entered) as task:
+                                before = self.ledger.inspect(approval.authorization_id)
+                                self.assertEqual(before["held_micros"], CAP)
+                                self.assertEqual(before["attempts"][0]["state"],
+                                                 "reserved" if stage == "read" else "dispatched")
+                                if kind == "timeout":
+                                    self.assertEqual(clock.deadline, .1)
+                                    clock.expire()
+                                    with self.assertRaises(ProviderError) as caught:
+                                        await task
+                                    self.assertIs(caught.exception.code, ErrorCode.TIMEOUT)
+                                    self.assertTrue(clock.timer.expired())
+                                elif kind == "cancel":
+                                    task.cancel()
+                                    with self.assertRaises(asyncio.CancelledError):
+                                        await task
+                                elif kind == "close":
+                                    rt.close()
+                                    release.set()
+                                    with self.assertRaises(RuntimeError):
+                                        await task
+                                else:
+                                    self.ledger.revoke(approval.authorization_id)
+                                    release.set()
+                                    if stage == "post":
+                                        await task
+                                    else:
+                                        with self.assertRaises(ProviderError) as caught:
+                                            await task
+                                        self.assertIs(caught.exception.code, ErrorCode.BUDGET)
+                    finally:
                         rt.close()
-                    report=self.ledger.inspect(a.authorization_id)
-                    self.assertEqual(report["held_micros"],CAP if stage=="post" and kind in ("timeout","cancel") else 0)
-                    self.assertEqual(report["spent_micros"],70 if stage=="post" and kind in ("revoke","close") else 0)
-                    if stage=="read":self.assertEqual(sim.posts,0)
+
+                    report = self.ledger.inspect(approval.authorization_id)
+                    self.assertEqual(report["held_micros"], CAP if stage == "post" and kind in ("timeout", "cancel") else 0)
+                    self.assertEqual(report["spent_micros"], 70 if stage == "post" and kind in ("revoke", "close") else 0)
+                    self.assertEqual(sim.posts, int(stage == "post" and kind in ("revoke", "close")))
 
     async def test_copy_of_both_stores_cannot_fork_authority(self):
         _, g, _ = self.plan()
@@ -284,24 +323,41 @@ class GovernedTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.account()["held_micros"],CAP)
 
     async def test_safe_cancel_diagnostic_and_ledger(self):
-        sim,g,_=self.plan()
-        entered=asyncio.Event()
+        sim, grant, _ = self.plan()
+        entered = asyncio.get_running_loop().create_future()
+
         async def interrupt(instance, *args, **kwargs):
-            entered.set()
+            entered.set_result(None)
             await asyncio.Event().wait()
-        diagnostics,sink=StringIO(),StringIO()
-        with patch.object(self.Replay,"post",interrupt), self.assertNoLogs():
-            rt=Runtime(CFG,credentials=sim,transport=sim,execution=self.Execution(self.ledger,g))
-            t=asyncio.create_task(terminal(rt,StringIO("private-fixture-input\n"),sink,diagnostics=diagnostics))
-            await asyncio.wait_for(entered.wait(),2)
-            t.cancel("private-cancel-detail")
-            with self.assertRaises(asyncio.CancelledError):await t
-            self.assertTrue(t.cancelled())
-        self.assertEqual(json.loads(diagnostics.getvalue()),{"event":"provider_cancelled"})
-        collected=diagnostics.getvalue()+sink.getvalue()+json.dumps(self.account())
-        for value in ("private-cancel-detail","private-fixture-input",await sim.read(Service.OPENAI)):
-            self.assertNotIn(value,collected)
-        self.assertEqual(self.account()["held_micros"],CAP)
+
+        diagnostics, sink = StringIO(), StringIO()
+        private_input, cancel_detail = "private-fixture-input", "private-cancel-detail"
+        rt = Runtime(CFG, credentials=sim, transport=sim, execution=self.Execution(self.ledger, grant))
+        with capture_diagnostics() as records, patch.object(self.Replay, "post", interrupt), ProviderClock().install():
+            operation = terminal(rt, StringIO(private_input + "\n"), sink, diagnostics=diagnostics)
+            async with at_barrier(operation, entered) as task:
+                task.cancel(cancel_detail)
+                with self.assertRaises(asyncio.CancelledError):
+                    await task
+                self.assertTrue(task.cancelled())
+
+        self.assertEqual(json.loads(diagnostics.getvalue()), {"event": "provider_cancelled"})
+        report = self.account()
+        self.assertEqual(report["held_micros"], CAP)
+        self.assertEqual(report["spent_micros"], 0)
+        credential = await sim.read(Service.OPENAI)
+        private = (cancel_detail, private_input, credential)
+        collected = diagnostics.getvalue() + sink.getvalue() + json.dumps(report)
+        for value in private:
+            self.assertNotIn(value, collected)
+        check_diagnostics(records, private)
+
+        # The format hides the credential from the message. It still exists in LogRecord.args.
+        with capture_diagnostics() as control:
+            logging.getLogger("aria.test").warning("fixture %.0s", credential)
+        self.assertNotIn(credential, control[0].getMessage())
+        with self.assertRaisesRegex(AssertionError, "Private fixture value"):
+            check_diagnostics(control, private)
 
     async def test_counter_details_and_limits_at_replay_boundary(self):
         body=receipt()
