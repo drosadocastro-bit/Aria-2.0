@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="2672" viewBox="0 0 600 2672" role="img" aria-labelledby="title description">
+  <title id="title">ARIA 2.0 — Intelligence with Bounded Authority</title>
+  <desc id="description">Six governance dimensions and their bounded offline status, recorded December 2, 2026. Historical verification: 113 runtime tests, 21 active fixture tests, 17 independent broker controls. Phase 0 frozen; Phase 1C offline and EDGE-002A offline accepted and frozen. P1C-R1-G01 open. OpenShell enforcement, Policy Prover, native ARM64 and physical Jetson qualification not executed. Live inference and vehicle operation not authorized. A complete text equivalent follows this image in the README.</desc>
+  <!-- Self-contained SVG. Edit text and geometry here; no fonts or assets are fetched. -->
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; }
+    .primary { fill: #F0F4FA; }
+    .secondary { fill: #B8C5D6; }
+    .title { font-size: 28px; font-weight: 650; }
+    .body { font-size: 24px; }
+    .label { font-size: 20px; font-weight: 600; }
+    .status { font-size: 22px; font-weight: 650; }
+  </style>
+  <rect width="600" height="2672" rx="20" fill="#0C121C"/>
+  <!-- Identity -->
+  <text x="36" y="40" class="label secondary" letter-spacing="2">NOVA LABS RESEARCH</text>
+  <text x="36" y="72" class="body secondary" >Governed Edge Agentic AI</text>
+  <text x="32" y="158" class="primary" font-size="68" font-weight="700" letter-spacing="-3">ARIA 2.0</text>
+  <text x="36" y="210" class="primary" font-size="28" font-weight="600">Intelligence with Bounded Authority</text>
+  <g aria-hidden="true" transform="translate(518 124)" fill="none" stroke="#334358" stroke-width="2">
+    <circle r="38"/><path d="M0-38 33-19 33 19 0 38-33 19-33-19Z"/>
+    <circle cx="0" cy="-38" r="5" fill="#9380DE" stroke="none"/>
+    <circle cx="33" cy="-19" r="5" fill="#568BD5" stroke="none"/>
+    <circle cx="33" cy="19" r="5" fill="#299D8F" stroke="none"/>
+    <circle cx="0" cy="38" r="5" fill="#A58BDC" stroke="none"/>
+    <circle cx="-33" cy="19" r="5" fill="#76B900" stroke="none"/>
+    <circle cx="-33" cy="-19" r="5" fill="#B58B36" stroke="none"/>
+  </g>
+  <text x="36" y="249" class="body secondary" >Six dimensions of governance.</text>
+  <text x="36" y="281" class="body secondary" >One cognitive identity. No implicit authority.</text>
+  <!-- Cognitive Governance -->
+  <g id="cognitive" data-card="true">
+  <rect x="24" y="304" width="552" height="224" rx="16" fill="#141E2B" stroke="#334358"/>
+  <rect x="24" y="328" width="4" height="176" rx="2" fill="#9380DE"/>
+  <g transform="translate(44 324)" fill="none" stroke="#9380DE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="24" height="10" rx="3"/><path d="M6 18v4c0 2 2 3 4 3h16c2 0 4-1 4-3v-4M6 29v2c0 2 2 3 4 3h16c2 0 4-1 4-3v-2"/><path d="M12 9h12"/></g>
+  <text x="100" y="352" class="title primary" >Cognitive Governance</text>
+  <text x="44" y="390" class="body secondary" >What can ARIA remember?</text>
+  <path d="M44 408H556" stroke="#334358"/>
+  <text x="44" y="442" class="body primary" >Bounded session memory; starts OFF.</text>
+  <text x="44" y="474" class="body primary" >OFF clears history. Persistence disabled.</text>
+  <text x="44" y="508" class="status primary" >Verified offline</text>
+  </g>
+  <!-- Authority Governance -->
+  <g id="authority" data-card="true">
+  <rect x="24" y="544" width="552" height="224" rx="16" fill="#141E2B" stroke="#334358"/>
+  <rect x="24" y="568" width="4" height="176" rx="2" fill="#568BD5"/>
+  <g transform="translate(44 564)" fill="none" stroke="#568BD5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 32 9v10c0 8-8 14-14 17C12 33 4 27 4 19V9Z"/><circle cx="18" cy="16" r="4"/><path d="M18 20v7"/></g>
+  <text x="100" y="592" class="title primary" >Authority Governance</text>
+  <text x="44" y="630" class="body secondary" >What is ARIA authorized to do?</text>
+  <path d="M44 648H556" stroke="#334358"/>
+  <text x="44" y="682" class="body primary" >Explicit grants; no implicit tool authority.</text>
+  <text x="44" y="714" class="body primary" >Voice and external actions disabled.</text>
+  <text x="44" y="748" class="status primary" >Verified offline</text>
+  </g>
+  <!-- Resource Governance -->
+  <g id="resource" data-card="true">
+  <rect x="24" y="784" width="552" height="224" rx="16" fill="#141E2B" stroke="#334358"/>
+  <rect x="24" y="808" width="4" height="176" rx="2" fill="#299D8F"/>
+  <g transform="translate(44 804)" fill="none" stroke="#299D8F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 28a15 15 0 1 1 26 0M18 20l9-8M6 30h24"/><circle cx="18" cy="20" r="3"/><path d="M7 17h3M18 5v3M29 17h3"/></g>
+  <text x="100" y="832" class="title primary" >Resource Governance</text>
+  <text x="44" y="870" class="body secondary" >How much can ARIA consume?</text>
+  <path d="M44 888H556" stroke="#334358"/>
+  <text x="44" y="922" class="body primary" >Bounded requests; synthetic reservations.</text>
+  <text x="44" y="954" class="body primary" >Validated receipts; single-use grants.</text>
+  <text x="44" y="988" class="status primary" >Accepted offline • real costs unvalidated</text>
+  </g>
+  <!-- Temporal Governance -->
+  <g id="temporal" data-card="true">
+  <rect x="24" y="1024" width="552" height="224" rx="16" fill="#141E2B" stroke="#334358"/>
+  <rect x="24" y="1048" width="4" height="176" rx="2" fill="#A58BDC"/>
+  <g transform="translate(44 1044)" fill="none" stroke="#A58BDC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="19" r="14"/><path d="M18 9v10l7 4M13 2h10M18 2v3"/></g>
+  <text x="100" y="1072" class="title primary" >Temporal Governance</text>
+  <text x="44" y="1110" class="body secondary" >When is authority valid?</text>
+  <path d="M44 1128H556" stroke="#334358"/>
+  <text x="44" y="1162" class="body primary" >Expiry checked before synthetic reader entry.</text>
+  <text x="44" y="1194" class="body primary" >Real-time and revocation windows remain.</text>
+  <text x="44" y="1228" class="status primary" >Accepted • measured synthetic clock only</text>
+  </g>
+  <!-- Spatial Governance -->
+  <g id="spatial" data-card="true">
+  <rect x="24" y="1264" width="552" height="224" rx="16" fill="#141E2B" stroke="#334358"/>
+  <rect x="24" y="1288" width="4" height="176" rx="2" fill="#76B900"/>
+  <g transform="translate(44 1284)" fill="none" stroke="#76B900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 18 4l15 8v17l-15 8-15-8ZM3 12l15 8 15-8M18 20v17M10 8l15 8"/></g>
+  <text x="100" y="1312" class="title primary" >Spatial Governance</text>
+  <text x="44" y="1350" class="body secondary" >Where can ARIA operate?</text>
+  <path d="M44 1368H556" stroke="#334358"/>
+  <text x="44" y="1402" class="body primary" >Ordinary files denied under /dev.</text>
+  <text x="44" y="1434" class="body primary" >16 MiB scratch • native AMD64 fixture.</text>
+  <text x="44" y="1468" class="status primary" >Accepted • ordinary-file storage only</text>
+  </g>
+  <!-- Trusted Execution -->
+  <g id="trusted" data-card="true">
+  <rect x="24" y="1504" width="552" height="224" rx="16" fill="#141E2B" stroke="#334358"/>
+  <rect x="24" y="1528" width="4" height="176" rx="2" fill="#B58B36"/>
+  <g transform="translate(44 1524)" fill="none" stroke="#B58B36" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="20" height="22" rx="3"/><path d="M13 2v6M23 2v6M13 30v6M23 30v6M2 14h6M2 24h6M28 14h6M28 24h6"/><path d="M18 12 24 15v5c0 4-4 6-6 8-2-2-6-4-6-8v-5Z"/></g>
+  <text x="100" y="1552" class="title primary" >Trusted Execution</text>
+  <text x="44" y="1590" class="body secondary" >Who ultimately enforces authority?</text>
+  <path d="M44 1608H556" stroke="#334358"/>
+  <text x="44" y="1642" class="body primary" >Independent enforcement still required:</text>
+  <text x="44" y="1674" class="body primary" >protected freshness, time and dispatch.</text>
+  <text x="44" y="1708" class="status primary" >P1C-R1-G01 OPEN • live activation blocked</text>
+  </g>
+  <!-- Static evidence snapshot. These are not live CI indicators. -->
+  <text x="36" y="1780" class="label primary" letter-spacing="0.7">HISTORICAL OFFLINE VERIFICATION</text>
+  <text x="36" y="1836" class="primary" font-size="38" font-weight="700">113/113</text>
+  <text x="36" y="1871" class="secondary" font-size="21">Runtime</text>
+  <text x="36" y="1899" class="secondary" font-size="21">regression</text>
+  <text x="232" y="1836" class="primary" font-size="38" font-weight="700">21/21</text>
+  <text x="232" y="1871" class="secondary" font-size="21">Active fixture</text>
+  <text x="232" y="1899" class="secondary" font-size="21">tests</text>
+  <text x="420" y="1836" class="primary" font-size="38" font-weight="700">17/17</text>
+  <text x="420" y="1871" class="secondary" font-size="21">Independent</text>
+  <text x="420" y="1899" class="secondary" font-size="21">broker controls</text>
+  <text x="36" y="1942" class="secondary" font-size="23">Recorded results • not dynamic CI metrics</text>
+  <!-- Accepted lifecycle, as recorded at administrative closure -->
+  <rect x="24" y="1980" width="552" height="312" rx="16" fill="#141E2B" stroke="#334358"/>
+  <text x="44" y="2018" class="label secondary" letter-spacing="1">ACCEPTED LIFECYCLE</text>
+  <text x="44" y="2058" class="label secondary" >PHASE_0</text>
+  <text x="44" y="2094" class="primary" font-size="23" font-weight="650">FROZEN</text>
+  <text x="44" y="2128" class="label secondary" >PHASE_1C_OFFLINE</text>
+  <text x="44" y="2164" class="primary" font-size="23" font-weight="650">ACCEPTED_AND_FROZEN</text>
+  <text x="44" y="2198" class="label secondary" >EDGE_002A_OFFLINE</text>
+  <text x="44" y="2234" class="primary" font-size="23" font-weight="650">ACCEPTED_AND_FROZEN</text>
+  <text x="44" y="2270" class="primary" font-size="24" font-weight="700">P1C-R1-G01: OPEN</text>
+  <!-- Unexecuted qualifications apply to every item below. -->
+  <text x="36" y="2340" class="label primary" letter-spacing="0.3">QUALIFICATION: NOT_EXECUTED</text>
+  <rect x="38" y="2366" width="10" height="10" rx="2" fill="none" stroke="#B8C5D6" stroke-width="1.5"/>
+  <text x="64" y="2382" class="body primary" >OpenShell enforcement</text>
+  <rect x="38" y="2402" width="10" height="10" rx="2" fill="none" stroke="#B8C5D6" stroke-width="1.5"/>
+  <text x="64" y="2418" class="body primary" >Policy Prover</text>
+  <rect x="38" y="2438" width="10" height="10" rx="2" fill="none" stroke="#B8C5D6" stroke-width="1.5"/>
+  <text x="64" y="2454" class="body primary" >Native ARM64 execution</text>
+  <rect x="38" y="2474" width="10" height="10" rx="2" fill="none" stroke="#B8C5D6" stroke-width="1.5"/>
+  <text x="64" y="2490" class="body primary" >Physical Jetson qualification</text>
+  <path d="M36 2524H564" stroke="#334358"/>
+  <text x="36" y="2562" class="primary" font-size="22" font-weight="650">LIVE_INFERENCE: NOT_AUTHORIZED</text>
+  <text x="36" y="2598" class="primary" font-size="22" font-weight="650">VEHICLE_OPERATION: NOT_AUTHORIZED</text>
+  <text x="36" y="2640" class="secondary" font-size="20">Offline status snapshot • 2026-12-02</text>
+</svg>
