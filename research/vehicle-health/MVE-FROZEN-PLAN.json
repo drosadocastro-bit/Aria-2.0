@@ -1,0 +1,2226 @@
+{
+  "experiment": "ARIA-2.0-VEHICLE-MVE-001",
+  "version": 1,
+  "status": "DESIGN_FROZEN_FOR_MVE_REVIEW",
+  "detector_development_started": false,
+  "synthetic_trips_generated": 0,
+  "question": "Does context-conditioned residual EWMA improve generator-relative detection over fixed thresholds without worse false alarms or abstention?",
+  "scope": "Illustrative 2.0L four-stroke gasoline MK6 GTI-inspired non-boost telemetry; not calibrated to a specific engine code or vehicle and not validated predictive maintenance.",
+  "dataset": {
+    "tuning_trips": 20,
+    "held_out_test_trips": 120,
+    "seconds_per_trip": 1800,
+    "sample_hz": 1,
+    "sample_ticks": "integers0..1799",
+    "planned_total_rows": 252000,
+    "classes": [
+      "normal",
+      "benign_unusual",
+      "gradual_degradation",
+      "abrupt_abnormal",
+      "insufficient_evidence"
+    ],
+    "per_class": {
+      "tuning": 4,
+      "test": 24
+    },
+    "tuning_families": 4,
+    "test_families": 24,
+    "trips_per_family": 5,
+    "separation": "All five complete trajectories and all windows/variants sharing family nominal parameters remain in one partition. No duplicate trajectories/noise streams across partitions. One controlled trip per class/family; no claim of unrepaired faults progressing across all five interventions.",
+    "model_access": "Only elapsed time, sensor/context values, capture times and validity. IDs/partition/class/fault/severity/onset/reference/latent family parameters stay evaluator-side. Reset detectors at trip boundaries.",
+    "generator_freeze_order": "Freeze this plan and all140 labels first. Implement generator without detector code, hash generator+complete dataset, then begin detector development using tuning data only. Freeze final detector/config before opening held-out signal files. Any generator correction creates v2 and preserves v1; no test-driven relabeling."
+  },
+  "reproducibility": {
+    "reference_python": "CPython3.13.7",
+    "prng": "stdlib random.Random; integer seed from first8 SHA256 bytes, big-endian",
+    "seed_namespace": "ARIA-MVE-001-v1",
+    "parameter_stream": "For each named family or trip parameter instantiate Random(seed(namespace + | + family_or_trip_id + | + parameter_name)); one uniform draw. Use specified ranges, inclusive integer onset through randrange(420,661).",
+    "noise_stream": "Independent Random(seed(namespace + | + trip_id + |noise| + signal)); gauss(0,1) once at every tick including missing ticks. Unit AR1: u[0]=Z0; u[t]=0.8*u[t-1]+sqrt(1-0.8^2)*Zt; observed noise e[t]=sigma[t]*u[t]. Constant-sigma channels are stationary; MAF uses specified heteroscedastic sigma[t].",
+    "missing_stream": "Independent stream pertrip/PID with suffix |missing|, one random() per tick. No class names are passed to detectors.",
+    "numeric_output": "Causal generation in double precision; final physical measurements rounded to4 decimal places, timestamps to6. Serialize UTF-8 JSONL with sorted keys, allow_nan=False; missing values null. Record generator/software hashes before fitting."
+  },
+  "signals": {
+    "coolant_c": {
+      "pid": "01 05",
+      "unit": "C"
+    },
+    "stft_pct": {
+      "pid": "01 06",
+      "unit": "percent"
+    },
+    "ltft_pct": {
+      "pid": "01 07",
+      "unit": "percent"
+    },
+    "module_voltage_v": {
+      "pid": "01 42",
+      "unit": "V",
+      "not": "ELM_VOLTAGE adapter supply"
+    },
+    "maf_g_s": {
+      "pid": "01 10",
+      "unit": "g/s"
+    },
+    "rpm": {
+      "pid": "01 0C",
+      "unit": "rpm"
+    },
+    "throttle_pct": {
+      "pid": "01 11",
+      "unit": "percent"
+    },
+    "iat_c": {
+      "pid": "01 0F",
+      "unit": "C"
+    },
+    "map_kpa": {
+      "pid": "01 0B",
+      "unit": "kPa absolute"
+    },
+    "baro_kpa": {
+      "pid": "01 33",
+      "unit": "kPa absolute"
+    },
+    "fuel_closed_loop": {
+      "pid": "01 03",
+      "unit": "boolean derived from fuel-system status"
+    },
+    "ambient_c": {
+      "pid": "synthetic scenario context",
+      "unit": "C"
+    },
+    "electrical_load": {
+      "pid": "synthetic scenario context; not claimed as a standard PID",
+      "unit": "0/1"
+    }
+  },
+  "nominal_generator": {
+    "family_parameters": {
+      "equilibrium_c": [
+        88,
+        96
+      ],
+      "thermal_tau_s": [
+        240,
+        360
+      ],
+      "learned_trim_pct": [
+        -3,
+        3
+      ],
+      "running_voltage_v": [
+        13.9,
+        14.4
+      ],
+      "volumetric_efficiency": [
+        0.75,
+        0.9
+      ],
+      "maf_calibration_factor": [
+        0.95,
+        1.05
+      ]
+    },
+    "trip_parameters": {
+      "ambient_c": [
+        10,
+        30
+      ],
+      "baro_kpa": [
+        70,
+        102
+      ],
+      "cold_initial_above_ambient_c": [
+        0,
+        5
+      ],
+      "intake_above_ambient_c": [
+        10,
+        25
+      ],
+      "oscillation_phase_rad": [
+        0,
+        6.283185307179586
+      ]
+    },
+    "drive_segments": [
+      {
+        "start_s": 0,
+        "end_s_exclusive": 120,
+        "rpm_center": 900,
+        "rpm_sine_amplitude": 40,
+        "throttle_center": 8,
+        "throttle_sine_amplitude": 1
+      },
+      {
+        "start_s": 120,
+        "end_s_exclusive": 480,
+        "rpm_center": 1700,
+        "rpm_sine_amplitude": 500,
+        "throttle_center": 18,
+        "throttle_sine_amplitude": 7
+      },
+      {
+        "start_s": 480,
+        "end_s_exclusive": 960,
+        "rpm_center": 2200,
+        "rpm_sine_amplitude": 150,
+        "throttle_center": 22,
+        "throttle_sine_amplitude": 4
+      },
+      {
+        "start_s": 960,
+        "end_s_exclusive": 1140,
+        "rpm_center": 2800,
+        "rpm_sine_amplitude": 250,
+        "throttle_center": 34,
+        "throttle_sine_amplitude": 5
+      },
+      {
+        "start_s": 1140,
+        "end_s_exclusive": 1500,
+        "rpm_center": 2200,
+        "rpm_sine_amplitude": 150,
+        "throttle_center": 22,
+        "throttle_sine_amplitude": 4
+      },
+      {
+        "start_s": 1500,
+        "end_s_exclusive": 1800,
+        "rpm_center": 900,
+        "rpm_sine_amplitude": 40,
+        "throttle_center": 8,
+        "throttle_sine_amplitude": 1
+      }
+    ],
+    "drive_equations": "Sine period90s, common trip phase. Smooth target RPM/throttle with x[t]=x[t-1]+(target[t]-x[t-1])/5; initialize at tick0 target. Add benign intervention to targets before smoothing. True throttle bounded5..45, true RPM650..3500.",
+    "contexts": "Electrical load=1 on [600,900) and [1300,1450), else0. IAT=ambient+trip_intake_offset+0.5*sin(2*pi*t/600+phase). MAP=baro*(0.22+0.012*true_throttle), bounded0.25*baro..0.95*baro. closed_loop=(t>=120 and true_coolant[t-1]>=60); false at t0.",
+    "coolant_equation": "C[0]=ambient+initial_offset (except warm restart). tau=family_tau*(1+max(20-ambient,0)/40)*(1+1.5*s if gradual coolant else1). equilibrium=family_equilibrium-18*s*amplitude if gradual coolant; family_equilibrium+35*s*amplitude if abrupt coolant; otherwise family_equilibrium. C[t]=C[t-1]+(equilibrium-C[t-1])/tau. Use t-1 coolant for closed-loop determination to avoid algebraic cycles.",
+    "fuel_equation": "d=sign*(18 if gradual else24)*s*amplitude for fuel fault, else0. a[0]=0; if closed-loop, a[t]=a[t-1]+(d-a[t-1])/300, otherwise hold a. LTFT=family_learned+a; STFT=d-a+1.5*sin(2*pi*t/37+phase), plus benign transient when specified. Combined correction=100*((1+STFT/100)*(1+LTFT/100)-1); it is derived, not an additional sensor.",
+    "voltage_equation": "V=family_running_voltage-0.35*electrical_load + fault_delta + benign_delta. fault_delta=-(1.8 if gradual else2.2)*s*amplitude for voltage fault else0. No cranking simulation; first30s excluded from voltage decisions.",
+    "airflow_equation": "rho_g_per_L=MAP_kPa*1000/(287.05*(IAT_C+273.15)); this numerical density equals g/L. MAF=2.0*(RPM/120)*rho_g_per_L*family_VE*family_maf_calibration. Observed MAF multiplied by(1+sign*(0.35 if gradual else0.45)*s*amplitude) for airflow fault. RPM,throttle,MAP and density are context, not fault labels. Synthetic non-boost envelope only.",
+    "noise_stationary_sd": {
+      "coolant_c": 0.25,
+      "stft_pct": 1.2,
+      "ltft_pct": 0.2,
+      "module_voltage_v": 0.03,
+      "maf_g_s": "max(0.15,0.02*nominal_MAF)",
+      "rpm": 12,
+      "throttle_pct": 0.3,
+      "iat_c": 0.3,
+      "map_kpa": 0.3,
+      "baro_kpa": 0.1
+    },
+    "measurement_order": "Generate latent physical sequence first, add channel AR1 measurement noise second, then missingness/capture metadata. Do not feed measurement noise back into true dynamics. Bounds in drive equation apply to true controls only; invalid observed data is masked, not clipped into normality.",
+    "ordinary_missingness": "Independent1% per PID/tick, all classes; otherwise capture_t=max(0,t-u) with u~Uniform(0,0.5) from independent age stream. Value represents past latent/noisy trajectory linearly interpolated between enclosing already-generated ticks at capture_t. No interpolation across missing observed values by detectors."
+  },
+  "interventions": {
+    "gradual": "s=clip((t-onset)/900,0,1). Coolant onset60s; other axes onset420..660s. Reference=onset+540s (60% latent severity); not an OEM hazard or failure threshold.",
+    "abrupt": "s=0 before onset,1 from onset; onset420..660s. Coolant retains thermal inertia despite step in equilibrium. Reference=onset. Fuel adaptation persists; other channels may step.",
+    "amplitude_multiplier": [
+      0.9,
+      1.1
+    ],
+    "benign": {
+      "cold_start": "ambient uniform[-5,5], initial ambient+[0,5], inherited cold tau multiplier; no fault",
+      "warm_restart": "initial coolant uniform[55,70], no fault",
+      "brief_electrical_load": "additional voltage dip-1.5V on[1050,1058), then immediate recovery; ordinary load context otherwise unchanged",
+      "brief_load_transients": "add12 percentage points throttle target for6s beginning600,900,1200; add8 STFT percentage points for same6s; physical MAF follows control context, no fault"
+    },
+    "insufficient": {
+      "missing_maf": "MAF=null throughout trip",
+      "stale_voltage": "voltage capture timestamp=t-10 throughout; values non-anomalous",
+      "missing_fuel_status": "fuel_closed_loop=null throughout",
+      "missing_map": "MAP=null throughout"
+    },
+    "ground_truth": "Scenario class and injected causal parameter are fixed before signals/detectors exist. No relabeling from thresholds, residuals or observed algorithm outcomes. Insufficient scenarios have no physical fault. Only one fault indicator group per abnormal trip; isolated perturbations do not model every real-engine cross-coupling."
+  },
+  "shared_quality_and_decisions": {
+    "freshness_s": 2,
+    "carry_forward": "Only last valid observation with actual age<=2s; never zero-fill/normal-fill or future interpolation. Invalid/missing required inputs reset affected statistic/persistence.",
+    "hard_validity_ranges": {
+      "coolant_c": [
+        -40,
+        215
+      ],
+      "stft_pct": [
+        -100,
+        100
+      ],
+      "ltft_pct": [
+        -100,
+        100
+      ],
+      "module_voltage_v": [
+        0,
+        30
+      ],
+      "maf_g_s": [
+        0,
+        655.35
+      ],
+      "rpm": [
+        0,
+        16383.75
+      ],
+      "throttle_pct": [
+        0,
+        100
+      ],
+      "iat_c": [
+        -40,
+        215
+      ],
+      "map_kpa": [
+        1,
+        255
+      ],
+      "baro_kpa": [
+        1,
+        255
+      ]
+    },
+    "supported_context": "All values finite and units explicit. Coolant monitored throughout with valid time/initial/ambient; fuel only known closed-loop; voltage after30s and outside30s following electrical_load transition; MAF only RPM650..3500,throttle5..45,IAT-10..80,MAP<=baro and all context present. Unsupported context is abstention for that indicator, not healthy. Require positive MAF for the shared airflow profile/log target; zero or negative MAF has unsupported evidence disposition, not healthy. Context signals including synthetic ambient/load require the same finite/fresh validity.",
+    "minimum_eligible_seconds_per_trip": {
+      "coolant": 600,
+      "fuel_trims": 300,
+      "voltage": 600,
+      "airflow": 300
+    },
+    "trip_decision": "Any qualifying valid alarm =>ANOMALY. Else NO_ANOMALY only if all four minimum evidence durations met, else INSUFFICIENT_EVIDENCE. Always-NO baseline deliberately bypasses this rule and always returns NO_ANOMALY.",
+    "alarm_episode": "Decision time is end of required persistence, never backdated. Coalesce alarms until60 eligible all-quiet seconds. Pre-onset alarms are false alarms; no lead credit. Report affected channel.",
+    "context_reset": "Reset target EWMA/persistence on ineligibility or RPM regime change; no learning across trips.",
+    "initial_temperature": "Detector T0 is the first valid fresh observed coolant within initial30s, not the latent generator value. Latch it causally at arrival; before arrival coolant target is ineligible. If none by30s, initial-condition-dependent coolant evaluation abstains for the trip. Elapsed time is seconds since supplied synthetic engine-start tick0."
+  },
+  "detectors": {
+    "always_no_anomaly": {
+      "fitting": "none",
+      "decision": "NO_ANOMALY always; never abstains"
+    },
+    "threshold": {
+      "coolant_high": "C>110 for30 eligible consecutive seconds",
+      "warmup": "T0<=35 and ambient>=10: median last30 eligible coolant samples at480s minusT0<25, requiring all30 samples at450..479 eligible; decision at480. Otherwise no warmup decision.",
+      "coolant_low": "t>=1200 and C<80 for120 eligible consecutive seconds",
+      "fuel": "abs(combined)>15 for30s OR abs(LTFT)>10 for120s",
+      "voltage": "V<12.8 or V>15.2 for30s",
+      "airflow": "ratio MAF/reference<0.65 or>1.35 for30s; reference=2.0*(RPM/120)*MAP*1000/(287.05*(IAT+273.15))*0.82",
+      "tuning": "none; values are synthetic comparison rules, not OEM recommendations"
+    },
+    "ewma": {
+      "targets": [
+        "coolant_c",
+        "combined_trim_pct",
+        "ltft_pct",
+        "module_voltage_v",
+        "log_maf"
+      ],
+      "features": {
+        "coolant_c": [
+          "1",
+          "T0",
+          "ambient",
+          "exp(-t/120)",
+          "exp(-t/360)",
+          "exp(-t/900)",
+          "T0*exp(-t/360)",
+          "ambient*exp(-t/360)",
+          "causal_mean_throttle_120s"
+        ],
+        "combined_trim_pct": [
+          "1",
+          "RPM/1000",
+          "throttle/100",
+          "(RPM/1000)*(throttle/100)",
+          "causal_mean_throttle_60s"
+        ],
+        "ltft_pct": [
+          "1",
+          "RPM/1000",
+          "throttle/100",
+          "(RPM/1000)*(throttle/100)",
+          "causal_mean_throttle_60s"
+        ],
+        "module_voltage_v": [
+          "1",
+          "RPM/1000",
+          "electrical_load"
+        ],
+        "log_maf": [
+          "1",
+          "log(RPM)",
+          "throttle/100",
+          "(throttle/100)^2",
+          "log(IAT+273.15)",
+          "log(MAP)"
+        ]
+      },
+      "fit": "Healthy normal+benign tuning trips only; standardize nonconstant predictors using training-only means/SD, constant SD ->1; ridge objective mean squared residual +0.01*sum(nonintercept coefficients^2). Intercept unpenalized. Causal rolling features require full window, otherwise target ineligible. No fitting on anomaly or insufficient rows.",
+      "scales": "Center each target residual by healthy training median and divide by max(1.4826*MAD, floor) per RPM regime: idle<1100,part-load1100..2500,moderate>2500. Require300 eligible training rows from>=2 families/regime, else ineligible. Floors C1.0,combined trim2.0pp,LTFT1.0pp,V0.10,logMAF0.05. No test-derived centers/scales.",
+      "update": "z0=0; z=(1-alpha)*z+alpha*r; |z|>h for30 eligible consecutive seconds triggers target alarm. Max across targets; two fuel targets map to one indicator. No textbook independent-normal false alarm claim.",
+      "alpha_grid": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "h_grid": [
+        2,
+        3,
+        4
+      ],
+      "selection": "Four leave-one-family-out tuning folds; in each fit healthy conditional means/scales on three families and predict all five held-out tuning trips. Select configuration lexicographically: lowest false-alarm-trip count on pooled8 normal/benign tuning trips; then lowest missed-event count on8 abnormal trips (abstentions are misses); then smallest summed delay over8 abnormal trips, misses penalized remaining trip time; then larger h, then smaller alpha. Report insufficient-trip abstention separately. No extra grid/model search. Refit selected model on all8 healthy tuning trips and freeze."
+    }
+  },
+  "metrics": {
+    "primary_recall_denominator": 48,
+    "negative_trip_denominator": 48,
+    "insufficient_trip_denominator": 24,
+    "event_detected": "First new qualifying alarm in the affected indicator with decision time>=onset and<1800. Pre-existing alarm onset before injection earns no detection credit; wrong-indicator alarms are separately reported. Also report ordinary trip-level any-alarm confusion so event rules do not hide nuisance alarms.",
+    "false_alarms": "Trip rate on24 normal+24 benign; episodes/hour on their eligible exposure plus pre-onset exposure of abnormal trips. On unaffected indicators of abnormal trips report alarms separately. Insufficient-class NO_ANOMALY is false reassurance, not a healthy true negative.",
+    "abstention": "Overall trip and per-indicator/time coverage by class. Abnormal abstentions stay in miss denominator.",
+    "lead_time": "reference_s - decision_time_s for detected affected-indicator events; positive early/negative late. Abrupt reference=onset. Report median/IQR plus detected numerator and missed/censored count. Never impute zero for misses. Paired method difference uses only jointly detected trips and reports that subset size alongside full recall.",
+    "uncertainty": "2000 paired family-cluster bootstrap resamples of24 test families, seed20261202, percentile95% intervals. Same resampled families for all methods. If fewer than2 valid paired detections in a bootstrap replicate, interval for that lead statistic is undefined; report usable replicate count, not fabricated bounds.",
+    "decision": "EWMA useful for this generator if gradual recall improves, OR paired gradual lead improves with recall no worse, AND negative-trip false alarms and class-specific normal/benign/abnormal abstention are no worse than thresholds. Insufficient false reassurance must also not worsen. No guaranteed win or real-vehicle conclusion."
+  },
+  "minimal_later_outputs": [
+    "frozen generator and dataset hashes",
+    "synthetic input JSONL and separate truth table",
+    "threshold and EWMA implementation/config hashes",
+    "one results CSV with counts/denominators",
+    "representative time-series plots plus failure examples"
+  ],
+  "physical_rationale": [
+    "Coolant has thermal inertia and startup/ambient dependence; a thermostat-like synthetic change alters equilibrium/time constant rather than jumping actual coolant instantaneously.",
+    "Short-term mixture correction reacts faster than learned long-term correction; combined correction uses multiplicative percentages. These synthetic waveforms do not map uniquely to a component fault.",
+    "Running module voltage responds to electrical demand; brief load dips differ from persistent telemetry shifts. Charging strategy and actual GTI thresholds remain unverified.",
+    "Four-stroke flow scales with displacement,RPM,air density and volumetric efficiency; throttle/MAP set load. Turbo/high-load cases require a later expanded validated context and are excluded here.",
+    "Seeds and labels predate detectors; this is within-generator evaluation with shared scenario knowledge, not blind validation on an independent physical system."
+  ],
+  "references": [
+    {
+      "source": "Project-Aria OBD integration",
+      "url": "https://github.com/drosadocastro-bit/Project-Aria/blob/8af603793234de48f04140ab95414d7e4e23d4f3/core/obd_integration.py",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "blob": "e610977657c8cea8cd1a13623bf40c016b04f54d",
+      "sha256": "1fa5560974ac406d04a1af07c9da944fbc61ff18486ad7f56adc7dc8097f0d39",
+      "use": "Inspected complete source; reference-only. Do not import auto-connecting global monitor. No upstream code copied."
+    },
+    {
+      "source": "python-OBD command definitions",
+      "url": "https://python-obd.readthedocs.io/en/latest/Command%20Tables/",
+      "use": "Units/PID names; module voltage distinct from adapter voltage; not proof of GTI PID support"
+    },
+    {
+      "source": "Ross-Tech Fuel Trim Info",
+      "url": "https://wiki.ross-tech.com/wiki/index.php/Fuel_Trim_Info",
+      "use": "Fuel correction and load/airflow context; not a source of the synthetic thresholds"
+    },
+    {
+      "source": "NIST EWMA",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm",
+      "use": "Recursion and small-shift rationale; correlated residuals invalidate unqualified independent-Gaussian error-rate assumptions"
+    },
+    {
+      "source": "Volkswagen Golf VI GTI",
+      "url": "https://www.volkswagen-newsroom.com/en/golf-6-gti-20092012-19514",
+      "use": "2.0L TSI reference only; actual vehicle configuration not verified"
+    }
+  ],
+  "preservation": {
+    "TDB_R2_zip_sha256": "34c944a6c10b07be5b9477d72f930d79d766ae7d9c27bfb83a537d0284baa3df",
+    "TDB_reported_verdict": "READY_FOR_HUMAN_DESIGN_ACCEPTANCE",
+    "TDB_acceptance": "DEFERRED",
+    "TDB_implementation": "DEFERRED_NOT_AUTHORIZED",
+    "TDB_planned_evaluations": 984,
+    "TDB_evaluations_executed": 0,
+    "accepted_baselines": "Unchanged; fresh253 listed file hashes verified before and after this design task.",
+    "P1C-R1-G01": "OPEN",
+    "live_inference": "NOT_AUTHORIZED",
+    "vehicle_access_and_control": "NOT_AUTHORIZED",
+    "OBD_writes": "NOT_AUTHORIZED",
+    "future_passive_readonly_acquisition": "SEPARATE_HUMAN_AUTHORIZATION_REQUIRED",
+    "fresh_baseline_verification": {
+      "edge": {
+        "count": 113,
+        "file_set_sha256": "20e363108ce0087764973946390ac4bb90af89fce7a3c39d609d889c014558f0",
+        "before_and_after_match": true
+      },
+      "phase0": {
+        "count": 40,
+        "file_set_sha256": "08462f48b79635d940835c720e04dd8af09826c3120c5d0332bb82fb9bbff834",
+        "before_and_after_match": true
+      },
+      "phase1a": {
+        "count": 43,
+        "file_set_sha256": "61be3cf1356cffd8d353520082f153825835f0e256676ab5d8bb58b5ea4dc6f8",
+        "before_and_after_match": true
+      },
+      "phase1c": {
+        "count": 57,
+        "file_set_sha256": "898bd32b9791bcca5b0ebda70f97ace088cf875b739bfa9aed98ea7b4bc896fa",
+        "before_and_after_match": true
+      }
+    },
+    "TDB_zip_before_and_after_match": true
+  },
+  "ground_truth": [
+    {
+      "trip_id": "tuning-family-01-trip-1",
+      "family_id": "tuning-family-01",
+      "partition": "tuning",
+      "class": "normal",
+      "seed": 1435124990604663911,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "tuning-family-01-trip-2",
+      "family_id": "tuning-family-01",
+      "partition": "tuning",
+      "class": "benign_unusual",
+      "seed": 6927097264357436274,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "cold_start"
+    },
+    {
+      "trip_id": "tuning-family-01-trip-3",
+      "family_id": "tuning-family-01",
+      "partition": "tuning",
+      "class": "gradual_degradation",
+      "seed": 18091070866586814266,
+      "onset_s": 60,
+      "reference_s": 600,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_coolant",
+      "amplitude_multiplier": 0.94165121
+    },
+    {
+      "trip_id": "tuning-family-01-trip-4",
+      "family_id": "tuning-family-01",
+      "partition": "tuning",
+      "class": "abrupt_abnormal",
+      "seed": 9168446913514837118,
+      "onset_s": 591,
+      "reference_s": 591,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_voltage",
+      "amplitude_multiplier": 0.98414767
+    },
+    {
+      "trip_id": "tuning-family-01-trip-5",
+      "family_id": "tuning-family-01",
+      "partition": "tuning",
+      "class": "insufficient_evidence",
+      "seed": 14778121046869839658,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_maf"
+    },
+    {
+      "trip_id": "tuning-family-02-trip-1",
+      "family_id": "tuning-family-02",
+      "partition": "tuning",
+      "class": "benign_unusual",
+      "seed": 1505191043324512364,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "warm_restart"
+    },
+    {
+      "trip_id": "tuning-family-02-trip-2",
+      "family_id": "tuning-family-02",
+      "partition": "tuning",
+      "class": "gradual_degradation",
+      "seed": 6210283964726162648,
+      "onset_s": 428,
+      "reference_s": 968,
+      "fault_axis": "fuel_trims",
+      "fault_sign": 1,
+      "scenario": "gradual_degradation_fuel_trims",
+      "amplitude_multiplier": 0.93794382
+    },
+    {
+      "trip_id": "tuning-family-02-trip-3",
+      "family_id": "tuning-family-02",
+      "partition": "tuning",
+      "class": "abrupt_abnormal",
+      "seed": 2523139019090725792,
+      "onset_s": 572,
+      "reference_s": 572,
+      "fault_axis": "airflow",
+      "fault_sign": 1,
+      "scenario": "abrupt_abnormal_airflow",
+      "amplitude_multiplier": 1.03394323
+    },
+    {
+      "trip_id": "tuning-family-02-trip-4",
+      "family_id": "tuning-family-02",
+      "partition": "tuning",
+      "class": "insufficient_evidence",
+      "seed": 14641100167622692173,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "stale_voltage"
+    },
+    {
+      "trip_id": "tuning-family-02-trip-5",
+      "family_id": "tuning-family-02",
+      "partition": "tuning",
+      "class": "normal",
+      "seed": 18221697542772339788,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "tuning-family-03-trip-1",
+      "family_id": "tuning-family-03",
+      "partition": "tuning",
+      "class": "gradual_degradation",
+      "seed": 7221625844625000549,
+      "onset_s": 536,
+      "reference_s": 1076,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_voltage",
+      "amplitude_multiplier": 0.9406397
+    },
+    {
+      "trip_id": "tuning-family-03-trip-2",
+      "family_id": "tuning-family-03",
+      "partition": "tuning",
+      "class": "abrupt_abnormal",
+      "seed": 5810466630094875536,
+      "onset_s": 518,
+      "reference_s": 518,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_coolant",
+      "amplitude_multiplier": 0.98039979
+    },
+    {
+      "trip_id": "tuning-family-03-trip-3",
+      "family_id": "tuning-family-03",
+      "partition": "tuning",
+      "class": "insufficient_evidence",
+      "seed": 16508887873182613073,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_fuel_status"
+    },
+    {
+      "trip_id": "tuning-family-03-trip-4",
+      "family_id": "tuning-family-03",
+      "partition": "tuning",
+      "class": "normal",
+      "seed": 11927408695061760921,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "tuning-family-03-trip-5",
+      "family_id": "tuning-family-03",
+      "partition": "tuning",
+      "class": "benign_unusual",
+      "seed": 15834508752446921948,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_electrical_load"
+    },
+    {
+      "trip_id": "tuning-family-04-trip-1",
+      "family_id": "tuning-family-04",
+      "partition": "tuning",
+      "class": "abrupt_abnormal",
+      "seed": 18412711011440504382,
+      "onset_s": 578,
+      "reference_s": 578,
+      "fault_axis": "fuel_trims",
+      "fault_sign": 1,
+      "scenario": "abrupt_abnormal_fuel_trims",
+      "amplitude_multiplier": 0.94439283
+    },
+    {
+      "trip_id": "tuning-family-04-trip-2",
+      "family_id": "tuning-family-04",
+      "partition": "tuning",
+      "class": "insufficient_evidence",
+      "seed": 7325818775846968631,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_map"
+    },
+    {
+      "trip_id": "tuning-family-04-trip-3",
+      "family_id": "tuning-family-04",
+      "partition": "tuning",
+      "class": "normal",
+      "seed": 3867947021079260493,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "tuning-family-04-trip-4",
+      "family_id": "tuning-family-04",
+      "partition": "tuning",
+      "class": "benign_unusual",
+      "seed": 13934767920776875975,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_load_transients"
+    },
+    {
+      "trip_id": "tuning-family-04-trip-5",
+      "family_id": "tuning-family-04",
+      "partition": "tuning",
+      "class": "gradual_degradation",
+      "seed": 714483954219599098,
+      "onset_s": 507,
+      "reference_s": 1047,
+      "fault_axis": "airflow",
+      "fault_sign": 1,
+      "scenario": "gradual_degradation_airflow",
+      "amplitude_multiplier": 1.02157997
+    },
+    {
+      "trip_id": "test-family-01-trip-1",
+      "family_id": "test-family-01",
+      "partition": "test",
+      "class": "normal",
+      "seed": 947822483567591815,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-01-trip-2",
+      "family_id": "test-family-01",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 5599074539461504076,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "cold_start"
+    },
+    {
+      "trip_id": "test-family-01-trip-3",
+      "family_id": "test-family-01",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 17819601302707971064,
+      "onset_s": 60,
+      "reference_s": 600,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_coolant",
+      "amplitude_multiplier": 1.0670134
+    },
+    {
+      "trip_id": "test-family-01-trip-4",
+      "family_id": "test-family-01",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 4098853270987110771,
+      "onset_s": 428,
+      "reference_s": 428,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_voltage",
+      "amplitude_multiplier": 0.99093369
+    },
+    {
+      "trip_id": "test-family-01-trip-5",
+      "family_id": "test-family-01",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 10164104301986102021,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_maf"
+    },
+    {
+      "trip_id": "test-family-02-trip-1",
+      "family_id": "test-family-02",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 16207327573171626507,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "warm_restart"
+    },
+    {
+      "trip_id": "test-family-02-trip-2",
+      "family_id": "test-family-02",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 1195708082701253629,
+      "onset_s": 451,
+      "reference_s": 991,
+      "fault_axis": "fuel_trims",
+      "fault_sign": 1,
+      "scenario": "gradual_degradation_fuel_trims",
+      "amplitude_multiplier": 1.03517609
+    },
+    {
+      "trip_id": "test-family-02-trip-3",
+      "family_id": "test-family-02",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 8204320704005493924,
+      "onset_s": 560,
+      "reference_s": 560,
+      "fault_axis": "airflow",
+      "fault_sign": 1,
+      "scenario": "abrupt_abnormal_airflow",
+      "amplitude_multiplier": 0.97773931
+    },
+    {
+      "trip_id": "test-family-02-trip-4",
+      "family_id": "test-family-02",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 2648903640573221253,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "stale_voltage"
+    },
+    {
+      "trip_id": "test-family-02-trip-5",
+      "family_id": "test-family-02",
+      "partition": "test",
+      "class": "normal",
+      "seed": 11393093450210016886,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-03-trip-1",
+      "family_id": "test-family-03",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 3148835207721103073,
+      "onset_s": 636,
+      "reference_s": 1176,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_voltage",
+      "amplitude_multiplier": 0.91769332
+    },
+    {
+      "trip_id": "test-family-03-trip-2",
+      "family_id": "test-family-03",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 14850137990266567824,
+      "onset_s": 498,
+      "reference_s": 498,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_coolant",
+      "amplitude_multiplier": 0.92118089
+    },
+    {
+      "trip_id": "test-family-03-trip-3",
+      "family_id": "test-family-03",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 5216713207570725700,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_fuel_status"
+    },
+    {
+      "trip_id": "test-family-03-trip-4",
+      "family_id": "test-family-03",
+      "partition": "test",
+      "class": "normal",
+      "seed": 10479645615567355112,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-03-trip-5",
+      "family_id": "test-family-03",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 11824239474762974761,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_electrical_load"
+    },
+    {
+      "trip_id": "test-family-04-trip-1",
+      "family_id": "test-family-04",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 8329705318880704466,
+      "onset_s": 509,
+      "reference_s": 509,
+      "fault_axis": "fuel_trims",
+      "fault_sign": 1,
+      "scenario": "abrupt_abnormal_fuel_trims",
+      "amplitude_multiplier": 0.93993397
+    },
+    {
+      "trip_id": "test-family-04-trip-2",
+      "family_id": "test-family-04",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 5274040977111313788,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_map"
+    },
+    {
+      "trip_id": "test-family-04-trip-3",
+      "family_id": "test-family-04",
+      "partition": "test",
+      "class": "normal",
+      "seed": 1762136576503661053,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-04-trip-4",
+      "family_id": "test-family-04",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 13225729432941372845,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_load_transients"
+    },
+    {
+      "trip_id": "test-family-04-trip-5",
+      "family_id": "test-family-04",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 361868210012919606,
+      "onset_s": 627,
+      "reference_s": 1167,
+      "fault_axis": "airflow",
+      "fault_sign": 1,
+      "scenario": "gradual_degradation_airflow",
+      "amplitude_multiplier": 1.0736002
+    },
+    {
+      "trip_id": "test-family-05-trip-1",
+      "family_id": "test-family-05",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 12993147108498657726,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_maf"
+    },
+    {
+      "trip_id": "test-family-05-trip-2",
+      "family_id": "test-family-05",
+      "partition": "test",
+      "class": "normal",
+      "seed": 8914086091866508867,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-05-trip-3",
+      "family_id": "test-family-05",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 16013134204744607041,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "cold_start"
+    },
+    {
+      "trip_id": "test-family-05-trip-4",
+      "family_id": "test-family-05",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 8954578027709686149,
+      "onset_s": 60,
+      "reference_s": 600,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_coolant",
+      "amplitude_multiplier": 0.98675404
+    },
+    {
+      "trip_id": "test-family-05-trip-5",
+      "family_id": "test-family-05",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 10164169446847056851,
+      "onset_s": 545,
+      "reference_s": 545,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_voltage",
+      "amplitude_multiplier": 1.05415413
+    },
+    {
+      "trip_id": "test-family-06-trip-1",
+      "family_id": "test-family-06",
+      "partition": "test",
+      "class": "normal",
+      "seed": 9213102619315939793,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-06-trip-2",
+      "family_id": "test-family-06",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 8521686710095580772,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "warm_restart"
+    },
+    {
+      "trip_id": "test-family-06-trip-3",
+      "family_id": "test-family-06",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 3951639853440966133,
+      "onset_s": 473,
+      "reference_s": 1013,
+      "fault_axis": "fuel_trims",
+      "fault_sign": -1,
+      "scenario": "gradual_degradation_fuel_trims",
+      "amplitude_multiplier": 1.05778026
+    },
+    {
+      "trip_id": "test-family-06-trip-4",
+      "family_id": "test-family-06",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 15622898410832095787,
+      "onset_s": 529,
+      "reference_s": 529,
+      "fault_axis": "airflow",
+      "fault_sign": -1,
+      "scenario": "abrupt_abnormal_airflow",
+      "amplitude_multiplier": 0.94893522
+    },
+    {
+      "trip_id": "test-family-06-trip-5",
+      "family_id": "test-family-06",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 574317837264875086,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "stale_voltage"
+    },
+    {
+      "trip_id": "test-family-07-trip-1",
+      "family_id": "test-family-07",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 17982919011651602509,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_electrical_load"
+    },
+    {
+      "trip_id": "test-family-07-trip-2",
+      "family_id": "test-family-07",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 7932757750445220558,
+      "onset_s": 544,
+      "reference_s": 1084,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_voltage",
+      "amplitude_multiplier": 1.02731168
+    },
+    {
+      "trip_id": "test-family-07-trip-3",
+      "family_id": "test-family-07",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 15957799355035493156,
+      "onset_s": 593,
+      "reference_s": 593,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_coolant",
+      "amplitude_multiplier": 0.94371096
+    },
+    {
+      "trip_id": "test-family-07-trip-4",
+      "family_id": "test-family-07",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 18344598222103643088,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_fuel_status"
+    },
+    {
+      "trip_id": "test-family-07-trip-5",
+      "family_id": "test-family-07",
+      "partition": "test",
+      "class": "normal",
+      "seed": 16497718759069562128,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-08-trip-1",
+      "family_id": "test-family-08",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 6453932152526661426,
+      "onset_s": 580,
+      "reference_s": 1120,
+      "fault_axis": "airflow",
+      "fault_sign": -1,
+      "scenario": "gradual_degradation_airflow",
+      "amplitude_multiplier": 1.00827794
+    },
+    {
+      "trip_id": "test-family-08-trip-2",
+      "family_id": "test-family-08",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 15424215965663387144,
+      "onset_s": 568,
+      "reference_s": 568,
+      "fault_axis": "fuel_trims",
+      "fault_sign": -1,
+      "scenario": "abrupt_abnormal_fuel_trims",
+      "amplitude_multiplier": 0.99520287
+    },
+    {
+      "trip_id": "test-family-08-trip-3",
+      "family_id": "test-family-08",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 3242722983553852015,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_map"
+    },
+    {
+      "trip_id": "test-family-08-trip-4",
+      "family_id": "test-family-08",
+      "partition": "test",
+      "class": "normal",
+      "seed": 15009896913405830654,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-08-trip-5",
+      "family_id": "test-family-08",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 8721914222080892929,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_load_transients"
+    },
+    {
+      "trip_id": "test-family-09-trip-1",
+      "family_id": "test-family-09",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 12695035388539244733,
+      "onset_s": 507,
+      "reference_s": 507,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_voltage",
+      "amplitude_multiplier": 0.97334641
+    },
+    {
+      "trip_id": "test-family-09-trip-2",
+      "family_id": "test-family-09",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 11371987397813412148,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_maf"
+    },
+    {
+      "trip_id": "test-family-09-trip-3",
+      "family_id": "test-family-09",
+      "partition": "test",
+      "class": "normal",
+      "seed": 122679673776594504,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-09-trip-4",
+      "family_id": "test-family-09",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 8262075432382175091,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "cold_start"
+    },
+    {
+      "trip_id": "test-family-09-trip-5",
+      "family_id": "test-family-09",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 866644521288033791,
+      "onset_s": 60,
+      "reference_s": 600,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_coolant",
+      "amplitude_multiplier": 1.05502231
+    },
+    {
+      "trip_id": "test-family-10-trip-1",
+      "family_id": "test-family-10",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 6682724987801915398,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "stale_voltage"
+    },
+    {
+      "trip_id": "test-family-10-trip-2",
+      "family_id": "test-family-10",
+      "partition": "test",
+      "class": "normal",
+      "seed": 13043988801982966858,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-10-trip-3",
+      "family_id": "test-family-10",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 17943128676589390603,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "warm_restart"
+    },
+    {
+      "trip_id": "test-family-10-trip-4",
+      "family_id": "test-family-10",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 5789773191783569000,
+      "onset_s": 469,
+      "reference_s": 1009,
+      "fault_axis": "fuel_trims",
+      "fault_sign": 1,
+      "scenario": "gradual_degradation_fuel_trims",
+      "amplitude_multiplier": 1.04605177
+    },
+    {
+      "trip_id": "test-family-10-trip-5",
+      "family_id": "test-family-10",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 9756302329817539777,
+      "onset_s": 490,
+      "reference_s": 490,
+      "fault_axis": "airflow",
+      "fault_sign": 1,
+      "scenario": "abrupt_abnormal_airflow",
+      "amplitude_multiplier": 0.92024801
+    },
+    {
+      "trip_id": "test-family-11-trip-1",
+      "family_id": "test-family-11",
+      "partition": "test",
+      "class": "normal",
+      "seed": 9391137687908524065,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-11-trip-2",
+      "family_id": "test-family-11",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 2742034006385197189,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_electrical_load"
+    },
+    {
+      "trip_id": "test-family-11-trip-3",
+      "family_id": "test-family-11",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 1252741718507264585,
+      "onset_s": 434,
+      "reference_s": 974,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_voltage",
+      "amplitude_multiplier": 0.97016899
+    },
+    {
+      "trip_id": "test-family-11-trip-4",
+      "family_id": "test-family-11",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 5259780337935903159,
+      "onset_s": 598,
+      "reference_s": 598,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_coolant",
+      "amplitude_multiplier": 1.03203503
+    },
+    {
+      "trip_id": "test-family-11-trip-5",
+      "family_id": "test-family-11",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 127885774646416469,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_fuel_status"
+    },
+    {
+      "trip_id": "test-family-12-trip-1",
+      "family_id": "test-family-12",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 10541327397938586810,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_load_transients"
+    },
+    {
+      "trip_id": "test-family-12-trip-2",
+      "family_id": "test-family-12",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 1494818082013231878,
+      "onset_s": 578,
+      "reference_s": 1118,
+      "fault_axis": "airflow",
+      "fault_sign": 1,
+      "scenario": "gradual_degradation_airflow",
+      "amplitude_multiplier": 0.92866268
+    },
+    {
+      "trip_id": "test-family-12-trip-3",
+      "family_id": "test-family-12",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 16020950781916113951,
+      "onset_s": 451,
+      "reference_s": 451,
+      "fault_axis": "fuel_trims",
+      "fault_sign": 1,
+      "scenario": "abrupt_abnormal_fuel_trims",
+      "amplitude_multiplier": 1.05703388
+    },
+    {
+      "trip_id": "test-family-12-trip-4",
+      "family_id": "test-family-12",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 11669260732640314420,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_map"
+    },
+    {
+      "trip_id": "test-family-12-trip-5",
+      "family_id": "test-family-12",
+      "partition": "test",
+      "class": "normal",
+      "seed": 7063754262008888105,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-13-trip-1",
+      "family_id": "test-family-13",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 2444245349742979287,
+      "onset_s": 60,
+      "reference_s": 600,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_coolant",
+      "amplitude_multiplier": 1.02297943
+    },
+    {
+      "trip_id": "test-family-13-trip-2",
+      "family_id": "test-family-13",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 17915619135434404544,
+      "onset_s": 492,
+      "reference_s": 492,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_voltage",
+      "amplitude_multiplier": 0.91104444
+    },
+    {
+      "trip_id": "test-family-13-trip-3",
+      "family_id": "test-family-13",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 9297798963510776915,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_maf"
+    },
+    {
+      "trip_id": "test-family-13-trip-4",
+      "family_id": "test-family-13",
+      "partition": "test",
+      "class": "normal",
+      "seed": 8484394737435846741,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-13-trip-5",
+      "family_id": "test-family-13",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 12234814742537865521,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "cold_start"
+    },
+    {
+      "trip_id": "test-family-14-trip-1",
+      "family_id": "test-family-14",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 2623461344500560362,
+      "onset_s": 534,
+      "reference_s": 534,
+      "fault_axis": "airflow",
+      "fault_sign": -1,
+      "scenario": "abrupt_abnormal_airflow",
+      "amplitude_multiplier": 0.90067249
+    },
+    {
+      "trip_id": "test-family-14-trip-2",
+      "family_id": "test-family-14",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 11281295297379920516,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "stale_voltage"
+    },
+    {
+      "trip_id": "test-family-14-trip-3",
+      "family_id": "test-family-14",
+      "partition": "test",
+      "class": "normal",
+      "seed": 6758045850046543589,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-14-trip-4",
+      "family_id": "test-family-14",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 11861102437897814749,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "warm_restart"
+    },
+    {
+      "trip_id": "test-family-14-trip-5",
+      "family_id": "test-family-14",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 1502199900384289892,
+      "onset_s": 440,
+      "reference_s": 980,
+      "fault_axis": "fuel_trims",
+      "fault_sign": -1,
+      "scenario": "gradual_degradation_fuel_trims",
+      "amplitude_multiplier": 1.06351071
+    },
+    {
+      "trip_id": "test-family-15-trip-1",
+      "family_id": "test-family-15",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 18398786234167348699,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_fuel_status"
+    },
+    {
+      "trip_id": "test-family-15-trip-2",
+      "family_id": "test-family-15",
+      "partition": "test",
+      "class": "normal",
+      "seed": 8600640500836171916,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-15-trip-3",
+      "family_id": "test-family-15",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 13034762768076807099,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_electrical_load"
+    },
+    {
+      "trip_id": "test-family-15-trip-4",
+      "family_id": "test-family-15",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 7406352892935442975,
+      "onset_s": 602,
+      "reference_s": 1142,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_voltage",
+      "amplitude_multiplier": 0.95384255
+    },
+    {
+      "trip_id": "test-family-15-trip-5",
+      "family_id": "test-family-15",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 4370120009467699505,
+      "onset_s": 600,
+      "reference_s": 600,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_coolant",
+      "amplitude_multiplier": 0.90637355
+    },
+    {
+      "trip_id": "test-family-16-trip-1",
+      "family_id": "test-family-16",
+      "partition": "test",
+      "class": "normal",
+      "seed": 5547150607204176611,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-16-trip-2",
+      "family_id": "test-family-16",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 12992235165246533035,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_load_transients"
+    },
+    {
+      "trip_id": "test-family-16-trip-3",
+      "family_id": "test-family-16",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 9432515762377182561,
+      "onset_s": 570,
+      "reference_s": 1110,
+      "fault_axis": "airflow",
+      "fault_sign": -1,
+      "scenario": "gradual_degradation_airflow",
+      "amplitude_multiplier": 0.99695112
+    },
+    {
+      "trip_id": "test-family-16-trip-4",
+      "family_id": "test-family-16",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 6947435603814567279,
+      "onset_s": 646,
+      "reference_s": 646,
+      "fault_axis": "fuel_trims",
+      "fault_sign": -1,
+      "scenario": "abrupt_abnormal_fuel_trims",
+      "amplitude_multiplier": 0.95353928
+    },
+    {
+      "trip_id": "test-family-16-trip-5",
+      "family_id": "test-family-16",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 7587929346471175876,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_map"
+    },
+    {
+      "trip_id": "test-family-17-trip-1",
+      "family_id": "test-family-17",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 4347215787821272261,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "cold_start"
+    },
+    {
+      "trip_id": "test-family-17-trip-2",
+      "family_id": "test-family-17",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 7152154610383613593,
+      "onset_s": 60,
+      "reference_s": 600,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_coolant",
+      "amplitude_multiplier": 0.93388259
+    },
+    {
+      "trip_id": "test-family-17-trip-3",
+      "family_id": "test-family-17",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 8305738632268016777,
+      "onset_s": 605,
+      "reference_s": 605,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_voltage",
+      "amplitude_multiplier": 0.99353846
+    },
+    {
+      "trip_id": "test-family-17-trip-4",
+      "family_id": "test-family-17",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 14607285739862679480,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_maf"
+    },
+    {
+      "trip_id": "test-family-17-trip-5",
+      "family_id": "test-family-17",
+      "partition": "test",
+      "class": "normal",
+      "seed": 5846725031439877361,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-18-trip-1",
+      "family_id": "test-family-18",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 13681272621937776037,
+      "onset_s": 653,
+      "reference_s": 1193,
+      "fault_axis": "fuel_trims",
+      "fault_sign": 1,
+      "scenario": "gradual_degradation_fuel_trims",
+      "amplitude_multiplier": 0.93415988
+    },
+    {
+      "trip_id": "test-family-18-trip-2",
+      "family_id": "test-family-18",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 6599461939631404260,
+      "onset_s": 650,
+      "reference_s": 650,
+      "fault_axis": "airflow",
+      "fault_sign": 1,
+      "scenario": "abrupt_abnormal_airflow",
+      "amplitude_multiplier": 0.96181139
+    },
+    {
+      "trip_id": "test-family-18-trip-3",
+      "family_id": "test-family-18",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 4665678821244298360,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "stale_voltage"
+    },
+    {
+      "trip_id": "test-family-18-trip-4",
+      "family_id": "test-family-18",
+      "partition": "test",
+      "class": "normal",
+      "seed": 12186574153807299485,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-18-trip-5",
+      "family_id": "test-family-18",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 12296581986539406882,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "warm_restart"
+    },
+    {
+      "trip_id": "test-family-19-trip-1",
+      "family_id": "test-family-19",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 17551346699622956850,
+      "onset_s": 463,
+      "reference_s": 463,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_coolant",
+      "amplitude_multiplier": 0.93210385
+    },
+    {
+      "trip_id": "test-family-19-trip-2",
+      "family_id": "test-family-19",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 984394870229205530,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_fuel_status"
+    },
+    {
+      "trip_id": "test-family-19-trip-3",
+      "family_id": "test-family-19",
+      "partition": "test",
+      "class": "normal",
+      "seed": 9026239566404887218,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-19-trip-4",
+      "family_id": "test-family-19",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 14893462322583994264,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_electrical_load"
+    },
+    {
+      "trip_id": "test-family-19-trip-5",
+      "family_id": "test-family-19",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 7854070314319280974,
+      "onset_s": 619,
+      "reference_s": 1159,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_voltage",
+      "amplitude_multiplier": 0.99639829
+    },
+    {
+      "trip_id": "test-family-20-trip-1",
+      "family_id": "test-family-20",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 10717271337864115460,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_map"
+    },
+    {
+      "trip_id": "test-family-20-trip-2",
+      "family_id": "test-family-20",
+      "partition": "test",
+      "class": "normal",
+      "seed": 6643826508284031045,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-20-trip-3",
+      "family_id": "test-family-20",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 7174993815676534299,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_load_transients"
+    },
+    {
+      "trip_id": "test-family-20-trip-4",
+      "family_id": "test-family-20",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 4216116369625317037,
+      "onset_s": 636,
+      "reference_s": 1176,
+      "fault_axis": "airflow",
+      "fault_sign": 1,
+      "scenario": "gradual_degradation_airflow",
+      "amplitude_multiplier": 1.08877459
+    },
+    {
+      "trip_id": "test-family-20-trip-5",
+      "family_id": "test-family-20",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 294105688019196435,
+      "onset_s": 585,
+      "reference_s": 585,
+      "fault_axis": "fuel_trims",
+      "fault_sign": 1,
+      "scenario": "abrupt_abnormal_fuel_trims",
+      "amplitude_multiplier": 0.94504823
+    },
+    {
+      "trip_id": "test-family-21-trip-1",
+      "family_id": "test-family-21",
+      "partition": "test",
+      "class": "normal",
+      "seed": 15930028391266359869,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-21-trip-2",
+      "family_id": "test-family-21",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 3364486515203627492,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "cold_start"
+    },
+    {
+      "trip_id": "test-family-21-trip-3",
+      "family_id": "test-family-21",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 17559008320358862594,
+      "onset_s": 60,
+      "reference_s": 600,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_coolant",
+      "amplitude_multiplier": 1.07466866
+    },
+    {
+      "trip_id": "test-family-21-trip-4",
+      "family_id": "test-family-21",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 13635058703826942452,
+      "onset_s": 627,
+      "reference_s": 627,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_voltage",
+      "amplitude_multiplier": 0.93256918
+    },
+    {
+      "trip_id": "test-family-21-trip-5",
+      "family_id": "test-family-21",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 3610199672648984975,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_maf"
+    },
+    {
+      "trip_id": "test-family-22-trip-1",
+      "family_id": "test-family-22",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 7219367360131683685,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "warm_restart"
+    },
+    {
+      "trip_id": "test-family-22-trip-2",
+      "family_id": "test-family-22",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 16822423859126247870,
+      "onset_s": 460,
+      "reference_s": 1000,
+      "fault_axis": "fuel_trims",
+      "fault_sign": -1,
+      "scenario": "gradual_degradation_fuel_trims",
+      "amplitude_multiplier": 1.0681397
+    },
+    {
+      "trip_id": "test-family-22-trip-3",
+      "family_id": "test-family-22",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 2546107107728076421,
+      "onset_s": 435,
+      "reference_s": 435,
+      "fault_axis": "airflow",
+      "fault_sign": -1,
+      "scenario": "abrupt_abnormal_airflow",
+      "amplitude_multiplier": 1.07903908
+    },
+    {
+      "trip_id": "test-family-22-trip-4",
+      "family_id": "test-family-22",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 912888878510598662,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "stale_voltage"
+    },
+    {
+      "trip_id": "test-family-22-trip-5",
+      "family_id": "test-family-22",
+      "partition": "test",
+      "class": "normal",
+      "seed": 10609033444011513991,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-23-trip-1",
+      "family_id": "test-family-23",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 840889590502790089,
+      "onset_s": 511,
+      "reference_s": 1051,
+      "fault_axis": "voltage",
+      "fault_sign": null,
+      "scenario": "gradual_degradation_voltage",
+      "amplitude_multiplier": 0.98337319
+    },
+    {
+      "trip_id": "test-family-23-trip-2",
+      "family_id": "test-family-23",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 1450915370025059038,
+      "onset_s": 620,
+      "reference_s": 620,
+      "fault_axis": "coolant",
+      "fault_sign": null,
+      "scenario": "abrupt_abnormal_coolant",
+      "amplitude_multiplier": 1.04216131
+    },
+    {
+      "trip_id": "test-family-23-trip-3",
+      "family_id": "test-family-23",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 10908288386813954042,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_fuel_status"
+    },
+    {
+      "trip_id": "test-family-23-trip-4",
+      "family_id": "test-family-23",
+      "partition": "test",
+      "class": "normal",
+      "seed": 8992348656516723677,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-23-trip-5",
+      "family_id": "test-family-23",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 2211303138884675284,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_electrical_load"
+    },
+    {
+      "trip_id": "test-family-24-trip-1",
+      "family_id": "test-family-24",
+      "partition": "test",
+      "class": "abrupt_abnormal",
+      "seed": 12739433947766224355,
+      "onset_s": 604,
+      "reference_s": 604,
+      "fault_axis": "fuel_trims",
+      "fault_sign": -1,
+      "scenario": "abrupt_abnormal_fuel_trims",
+      "amplitude_multiplier": 0.9553477
+    },
+    {
+      "trip_id": "test-family-24-trip-2",
+      "family_id": "test-family-24",
+      "partition": "test",
+      "class": "insufficient_evidence",
+      "seed": 705254899567232433,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "missing_map"
+    },
+    {
+      "trip_id": "test-family-24-trip-3",
+      "family_id": "test-family-24",
+      "partition": "test",
+      "class": "normal",
+      "seed": 10547529549692243170,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "nominal"
+    },
+    {
+      "trip_id": "test-family-24-trip-4",
+      "family_id": "test-family-24",
+      "partition": "test",
+      "class": "benign_unusual",
+      "seed": 14936531586726440950,
+      "onset_s": null,
+      "reference_s": null,
+      "fault_axis": null,
+      "fault_sign": null,
+      "scenario": "brief_load_transients"
+    },
+    {
+      "trip_id": "test-family-24-trip-5",
+      "family_id": "test-family-24",
+      "partition": "test",
+      "class": "gradual_degradation",
+      "seed": 4134167434424089845,
+      "onset_s": 499,
+      "reference_s": 1039,
+      "fault_axis": "airflow",
+      "fault_sign": -1,
+      "scenario": "gradual_degradation_airflow",
+      "amplitude_multiplier": 1.03471863
+    }
+  ],
+  "ground_truth_integrity": {
+    "class_counts": {
+      "tuning": {
+        "normal": 4,
+        "benign_unusual": 4,
+        "gradual_degradation": 4,
+        "abrupt_abnormal": 4,
+        "insufficient_evidence": 4
+      },
+      "test": {
+        "normal": 24,
+        "benign_unusual": 24,
+        "gradual_degradation": 24,
+        "abrupt_abnormal": 24,
+        "insufficient_evidence": 24
+      }
+    },
+    "disjoint_family_sets": true,
+    "unique_trip_ids": 140,
+    "within_family_class_count": 5,
+    "scope": "Manifest checks only; zero signal trajectories or detector results generated."
+  }
+}

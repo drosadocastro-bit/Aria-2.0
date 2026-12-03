@@ -1,0 +1,50 @@
+Original pre-evaluation focused test output. Absolute paths were reduced to file names.
+
+test_abstained_anomaly_is_missed_and_preonset_is_not_credited (__main__.HybridTests.test_abstained_anomaly_is_missed_and_preonset_is_not_credited) ... ok
+test_actual_threshold_and_ewma_persistence_are_not_backdated (__main__.HybridTests.test_actual_threshold_and_ewma_persistence_are_not_backdated) ... ok
+test_all_four_missing_indicator_cases_abstain (__main__.HybridTests.test_all_four_missing_indicator_cases_abstain) ... ok
+test_criterion_requires_every_condition_and_strict_recall_gain (__main__.HybridTests.test_criterion_requires_every_condition_and_strict_recall_gain) ... ok
+test_discarded_evidence_cannot_authorize_healthy_or_exposure (__main__.HybridTests.test_discarded_evidence_cannot_authorize_healthy_or_exposure) ... ok
+test_fresh_families_seeds_and_balanced_design (__main__.HybridTests.test_fresh_families_seeds_and_balanced_design) ... ok
+test_future_changes_do_not_change_prefix_decisions (__main__.HybridTests.test_future_changes_do_not_change_prefix_decisions) ... FAIL
+test_routes_only_selected_indicators_and_preserves_event_boundaries (__main__.HybridTests.test_routes_only_selected_indicators_and_preserves_event_boundaries) ... ok
+test_unsupported_airflow_model_cannot_borrow_threshold_coverage (__main__.HybridTests.test_unsupported_airflow_model_cannot_borrow_threshold_coverage) ... ok
+
+======================================================================
+FAIL: test_future_changes_do_not_change_prefix_decisions (__main__.HybridTests.test_future_changes_do_not_change_prefix_decisions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_hybrid.py", line 91, in test_future_changes_do_not_change_prefix_decisions
+    np.testing.assert_equal(residuals(prefix, self.model), residuals(full, self.model)[:350])
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "utils.py", line 372, in assert_equal
+    return assert_array_equal(actual, desired, err_msg, verbose,
+                              strict=strict)
+  File "__init__.py", line 86, in wrapper
+    return fun(*args, **kwargs)
+  File "utils.py", line 1057, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "utils.py", line 921, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Arrays are not equal
+
+Mismatched elements: 2 / 1750 (0.114%)
+Max absolute difference among violations: 7.99360578e-15
+Max relative difference among violations: 1.36068983e-15
+ ACTUAL: array([[      nan,       nan,       nan,       nan,  0.501478],
+       [      nan,       nan,       nan,       nan,  0.501478],
+       [      nan,       nan,       nan,       nan,  0.501478],...
+ DESIRED: array([[      nan,       nan,       nan,       nan,  0.501478],
+       [      nan,       nan,       nan,       nan,  0.501478],
+       [      nan,       nan,       nan,       nan,  0.501478],...
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.895s
+
+FAILED (failures=1)
