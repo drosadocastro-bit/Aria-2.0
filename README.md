@@ -58,6 +58,10 @@ The limited EDGE-002A human acceptance and administrative freeze are recorded in
 - EDGE-002A closure package: `04367423cbdedfa80adfba46b739c73cf25a1253931c75659729dc416326e808`.
 - Accepted 113-file R2 candidate: `20e363108ce0087764973946390ac4bb90af89fce7a3c39d609d889c014558f0`.
 
+## Vehicle Health Intelligence
+
+ARIA's [Vehicle Health Intelligence research](research/vehicle-health/README.md) compares anomaly detectors on reproducible synthetic telemetry. In [MVE-001](research/vehicle-health/mve-001/REPORT.md), EWMA failed the preregistered advantage criterion after increasing false alarms. In [MVE-002](research/vehicle-health/mve-002/REPORT.md), the hybrid met the frozen criterion on 120 fresh synthetic trips. Recall improved by **6.25 percentage points** over fixed thresholds, with a **95% family-cluster interval of 0–14.58 points**. The hybrid also produced one pre-onset alarm and three wrong-indicator alarms. Population superiority and real-world predictive maintenance remain unproven.
+
 ## Offline runtime
 
 ARIA is Nova Labs Research’s provider-independent assistant. The terminal runs a deterministic text fixture. Session memory starts OFF. The operator can enable a bounded in-memory conversation and clear it at any time.

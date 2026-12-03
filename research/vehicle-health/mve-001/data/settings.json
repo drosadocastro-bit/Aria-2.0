@@ -1,0 +1,436 @@
+{
+  "experiment": "ARIA-2.0-VEHICLE-MVE-001",
+  "version": 1,
+  "status": "DESIGN_FROZEN_FOR_MVE_REVIEW",
+  "detector_development_started": false,
+  "synthetic_trips_generated": 0,
+  "question": "Does context-conditioned residual EWMA improve generator-relative detection over fixed thresholds without worse false alarms or abstention?",
+  "scope": "Illustrative 2.0L four-stroke gasoline MK6 GTI-inspired non-boost telemetry; not calibrated to a specific engine code or vehicle and not validated predictive maintenance.",
+  "dataset": {
+    "tuning_trips": 20,
+    "held_out_test_trips": 120,
+    "seconds_per_trip": 1800,
+    "sample_hz": 1,
+    "sample_ticks": "integers0..1799",
+    "planned_total_rows": 252000,
+    "classes": [
+      "normal",
+      "benign_unusual",
+      "gradual_degradation",
+      "abrupt_abnormal",
+      "insufficient_evidence"
+    ],
+    "per_class": {
+      "tuning": 4,
+      "test": 24
+    },
+    "tuning_families": 4,
+    "test_families": 24,
+    "trips_per_family": 5,
+    "separation": "All five complete trajectories and all windows/variants sharing family nominal parameters remain in one partition. No duplicate trajectories/noise streams across partitions. One controlled trip per class/family; no claim of unrepaired faults progressing across all five interventions.",
+    "model_access": "Only elapsed time, sensor/context values, capture times and validity. IDs/partition/class/fault/severity/onset/reference/latent family parameters stay evaluator-side. Reset detectors at trip boundaries.",
+    "generator_freeze_order": "Freeze this plan and all140 labels first. Implement generator without detector code, hash generator+complete dataset, then begin detector development using tuning data only. Freeze final detector/config before opening held-out signal files. Any generator correction creates v2 and preserves v1; no test-driven relabeling."
+  },
+  "reproducibility": {
+    "reference_python": "CPython3.13.7",
+    "prng": "stdlib random.Random; integer seed from first8 SHA256 bytes, big-endian",
+    "seed_namespace": "ARIA-MVE-001-v1",
+    "parameter_stream": "For each named family or trip parameter instantiate Random(seed(namespace + | + family_or_trip_id + | + parameter_name)); one uniform draw. Use specified ranges, inclusive integer onset through randrange(420,661).",
+    "noise_stream": "Independent Random(seed(namespace + | + trip_id + |noise| + signal)); gauss(0,1) once at every tick including missing ticks. Unit AR1: u[0]=Z0; u[t]=0.8*u[t-1]+sqrt(1-0.8^2)*Zt; observed noise e[t]=sigma[t]*u[t]. Constant-sigma channels are stationary; MAF uses specified heteroscedastic sigma[t].",
+    "missing_stream": "Independent stream pertrip/PID with suffix |missing|, one random() per tick. No class names are passed to detectors.",
+    "numeric_output": "Causal generation in double precision; final physical measurements rounded to4 decimal places, timestamps to6. Serialize UTF-8 JSONL with sorted keys, allow_nan=False; missing values null. Record generator/software hashes before fitting."
+  },
+  "signals": {
+    "coolant_c": {
+      "pid": "01 05",
+      "unit": "C"
+    },
+    "stft_pct": {
+      "pid": "01 06",
+      "unit": "percent"
+    },
+    "ltft_pct": {
+      "pid": "01 07",
+      "unit": "percent"
+    },
+    "module_voltage_v": {
+      "pid": "01 42",
+      "unit": "V",
+      "not": "ELM_VOLTAGE adapter supply"
+    },
+    "maf_g_s": {
+      "pid": "01 10",
+      "unit": "g/s"
+    },
+    "rpm": {
+      "pid": "01 0C",
+      "unit": "rpm"
+    },
+    "throttle_pct": {
+      "pid": "01 11",
+      "unit": "percent"
+    },
+    "iat_c": {
+      "pid": "01 0F",
+      "unit": "C"
+    },
+    "map_kpa": {
+      "pid": "01 0B",
+      "unit": "kPa absolute"
+    },
+    "baro_kpa": {
+      "pid": "01 33",
+      "unit": "kPa absolute"
+    },
+    "fuel_closed_loop": {
+      "pid": "01 03",
+      "unit": "boolean derived from fuel-system status"
+    },
+    "ambient_c": {
+      "pid": "synthetic scenario context",
+      "unit": "C"
+    },
+    "electrical_load": {
+      "pid": "synthetic scenario context; not claimed as a standard PID",
+      "unit": "0/1"
+    }
+  },
+  "nominal_generator": {
+    "family_parameters": {
+      "equilibrium_c": [
+        88,
+        96
+      ],
+      "thermal_tau_s": [
+        240,
+        360
+      ],
+      "learned_trim_pct": [
+        -3,
+        3
+      ],
+      "running_voltage_v": [
+        13.9,
+        14.4
+      ],
+      "volumetric_efficiency": [
+        0.75,
+        0.9
+      ],
+      "maf_calibration_factor": [
+        0.95,
+        1.05
+      ]
+    },
+    "trip_parameters": {
+      "ambient_c": [
+        10,
+        30
+      ],
+      "baro_kpa": [
+        70,
+        102
+      ],
+      "cold_initial_above_ambient_c": [
+        0,
+        5
+      ],
+      "intake_above_ambient_c": [
+        10,
+        25
+      ],
+      "oscillation_phase_rad": [
+        0,
+        6.283185307179586
+      ]
+    },
+    "drive_segments": [
+      {
+        "start_s": 0,
+        "end_s_exclusive": 120,
+        "rpm_center": 900,
+        "rpm_sine_amplitude": 40,
+        "throttle_center": 8,
+        "throttle_sine_amplitude": 1
+      },
+      {
+        "start_s": 120,
+        "end_s_exclusive": 480,
+        "rpm_center": 1700,
+        "rpm_sine_amplitude": 500,
+        "throttle_center": 18,
+        "throttle_sine_amplitude": 7
+      },
+      {
+        "start_s": 480,
+        "end_s_exclusive": 960,
+        "rpm_center": 2200,
+        "rpm_sine_amplitude": 150,
+        "throttle_center": 22,
+        "throttle_sine_amplitude": 4
+      },
+      {
+        "start_s": 960,
+        "end_s_exclusive": 1140,
+        "rpm_center": 2800,
+        "rpm_sine_amplitude": 250,
+        "throttle_center": 34,
+        "throttle_sine_amplitude": 5
+      },
+      {
+        "start_s": 1140,
+        "end_s_exclusive": 1500,
+        "rpm_center": 2200,
+        "rpm_sine_amplitude": 150,
+        "throttle_center": 22,
+        "throttle_sine_amplitude": 4
+      },
+      {
+        "start_s": 1500,
+        "end_s_exclusive": 1800,
+        "rpm_center": 900,
+        "rpm_sine_amplitude": 40,
+        "throttle_center": 8,
+        "throttle_sine_amplitude": 1
+      }
+    ],
+    "drive_equations": "Sine period90s, common trip phase. Smooth target RPM/throttle with x[t]=x[t-1]+(target[t]-x[t-1])/5; initialize at tick0 target. Add benign intervention to targets before smoothing. True throttle bounded5..45, true RPM650..3500.",
+    "contexts": "Electrical load=1 on [600,900) and [1300,1450), else0. IAT=ambient+trip_intake_offset+0.5*sin(2*pi*t/600+phase). MAP=baro*(0.22+0.012*true_throttle), bounded0.25*baro..0.95*baro. closed_loop=(t>=120 and true_coolant[t-1]>=60); false at t0.",
+    "coolant_equation": "C[0]=ambient+initial_offset (except warm restart). tau=family_tau*(1+max(20-ambient,0)/40)*(1+1.5*s if gradual coolant else1). equilibrium=family_equilibrium-18*s*amplitude if gradual coolant; family_equilibrium+35*s*amplitude if abrupt coolant; otherwise family_equilibrium. C[t]=C[t-1]+(equilibrium-C[t-1])/tau. Use t-1 coolant for closed-loop determination to avoid algebraic cycles.",
+    "fuel_equation": "d=sign*(18 if gradual else24)*s*amplitude for fuel fault, else0. a[0]=0; if closed-loop, a[t]=a[t-1]+(d-a[t-1])/300, otherwise hold a. LTFT=family_learned+a; STFT=d-a+1.5*sin(2*pi*t/37+phase), plus benign transient when specified. Combined correction=100*((1+STFT/100)*(1+LTFT/100)-1); it is derived, not an additional sensor.",
+    "voltage_equation": "V=family_running_voltage-0.35*electrical_load + fault_delta + benign_delta. fault_delta=-(1.8 if gradual else2.2)*s*amplitude for voltage fault else0. No cranking simulation; first30s excluded from voltage decisions.",
+    "airflow_equation": "rho_g_per_L=MAP_kPa*1000/(287.05*(IAT_C+273.15)); this numerical density equals g/L. MAF=2.0*(RPM/120)*rho_g_per_L*family_VE*family_maf_calibration. Observed MAF multiplied by(1+sign*(0.35 if gradual else0.45)*s*amplitude) for airflow fault. RPM,throttle,MAP and density are context, not fault labels. Synthetic non-boost envelope only.",
+    "noise_stationary_sd": {
+      "coolant_c": 0.25,
+      "stft_pct": 1.2,
+      "ltft_pct": 0.2,
+      "module_voltage_v": 0.03,
+      "maf_g_s": "max(0.15,0.02*nominal_MAF)",
+      "rpm": 12,
+      "throttle_pct": 0.3,
+      "iat_c": 0.3,
+      "map_kpa": 0.3,
+      "baro_kpa": 0.1
+    },
+    "measurement_order": "Generate latent physical sequence first, add channel AR1 measurement noise second, then missingness/capture metadata. Do not feed measurement noise back into true dynamics. Bounds in drive equation apply to true controls only; invalid observed data is masked, not clipped into normality.",
+    "ordinary_missingness": "Independent1% per PID/tick, all classes; otherwise capture_t=max(0,t-u) with u~Uniform(0,0.5) from independent age stream. Value represents past latent/noisy trajectory linearly interpolated between enclosing already-generated ticks at capture_t. No interpolation across missing observed values by detectors."
+  },
+  "interventions": {
+    "gradual": "s=clip((t-onset)/900,0,1). Coolant onset60s; other axes onset420..660s. Reference=onset+540s (60% latent severity); not an OEM hazard or failure threshold.",
+    "abrupt": "s=0 before onset,1 from onset; onset420..660s. Coolant retains thermal inertia despite step in equilibrium. Reference=onset. Fuel adaptation persists; other channels may step.",
+    "amplitude_multiplier": [
+      0.9,
+      1.1
+    ],
+    "benign": {
+      "cold_start": "ambient uniform[-5,5], initial ambient+[0,5], inherited cold tau multiplier; no fault",
+      "warm_restart": "initial coolant uniform[55,70], no fault",
+      "brief_electrical_load": "additional voltage dip-1.5V on[1050,1058), then immediate recovery; ordinary load context otherwise unchanged",
+      "brief_load_transients": "add12 percentage points throttle target for6s beginning600,900,1200; add8 STFT percentage points for same6s; physical MAF follows control context, no fault"
+    },
+    "insufficient": {
+      "missing_maf": "MAF=null throughout trip",
+      "stale_voltage": "voltage capture timestamp=t-10 throughout; values non-anomalous",
+      "missing_fuel_status": "fuel_closed_loop=null throughout",
+      "missing_map": "MAP=null throughout"
+    },
+    "ground_truth": "Scenario class and injected causal parameter are fixed before signals/detectors exist. No relabeling from thresholds, residuals or observed algorithm outcomes. Insufficient scenarios have no physical fault. Only one fault indicator group per abnormal trip; isolated perturbations do not model every real-engine cross-coupling."
+  },
+  "shared_quality_and_decisions": {
+    "freshness_s": 2,
+    "carry_forward": "Only last valid observation with actual age<=2s; never zero-fill/normal-fill or future interpolation. Invalid/missing required inputs reset affected statistic/persistence.",
+    "hard_validity_ranges": {
+      "coolant_c": [
+        -40,
+        215
+      ],
+      "stft_pct": [
+        -100,
+        100
+      ],
+      "ltft_pct": [
+        -100,
+        100
+      ],
+      "module_voltage_v": [
+        0,
+        30
+      ],
+      "maf_g_s": [
+        0,
+        655.35
+      ],
+      "rpm": [
+        0,
+        16383.75
+      ],
+      "throttle_pct": [
+        0,
+        100
+      ],
+      "iat_c": [
+        -40,
+        215
+      ],
+      "map_kpa": [
+        1,
+        255
+      ],
+      "baro_kpa": [
+        1,
+        255
+      ]
+    },
+    "supported_context": "All values finite and units explicit. Coolant monitored throughout with valid time/initial/ambient; fuel only known closed-loop; voltage after30s and outside30s following electrical_load transition; MAF only RPM650..3500,throttle5..45,IAT-10..80,MAP<=baro and all context present. Unsupported context is abstention for that indicator, not healthy. Require positive MAF for the shared airflow profile/log target; zero or negative MAF has unsupported evidence disposition, not healthy. Context signals including synthetic ambient/load require the same finite/fresh validity.",
+    "minimum_eligible_seconds_per_trip": {
+      "coolant": 600,
+      "fuel_trims": 300,
+      "voltage": 600,
+      "airflow": 300
+    },
+    "trip_decision": "Any qualifying valid alarm =>ANOMALY. Else NO_ANOMALY only if all four minimum evidence durations met, else INSUFFICIENT_EVIDENCE. Always-NO baseline deliberately bypasses this rule and always returns NO_ANOMALY.",
+    "alarm_episode": "Decision time is end of required persistence, never backdated. Coalesce alarms until60 eligible all-quiet seconds. Pre-onset alarms are false alarms; no lead credit. Report affected channel.",
+    "context_reset": "Reset target EWMA/persistence on ineligibility or RPM regime change; no learning across trips.",
+    "initial_temperature": "Detector T0 is the first valid fresh observed coolant within initial30s, not the latent generator value. Latch it causally at arrival; before arrival coolant target is ineligible. If none by30s, initial-condition-dependent coolant evaluation abstains for the trip. Elapsed time is seconds since supplied synthetic engine-start tick0."
+  },
+  "detectors": {
+    "always_no_anomaly": {
+      "fitting": "none",
+      "decision": "NO_ANOMALY always; never abstains"
+    },
+    "threshold": {
+      "coolant_high": "C>110 for30 eligible consecutive seconds",
+      "warmup": "T0<=35 and ambient>=10: median last30 eligible coolant samples at480s minusT0<25, requiring all30 samples at450..479 eligible; decision at480. Otherwise no warmup decision.",
+      "coolant_low": "t>=1200 and C<80 for120 eligible consecutive seconds",
+      "fuel": "abs(combined)>15 for30s OR abs(LTFT)>10 for120s",
+      "voltage": "V<12.8 or V>15.2 for30s",
+      "airflow": "ratio MAF/reference<0.65 or>1.35 for30s; reference=2.0*(RPM/120)*MAP*1000/(287.05*(IAT+273.15))*0.82",
+      "tuning": "none; values are synthetic comparison rules, not OEM recommendations"
+    },
+    "ewma": {
+      "targets": [
+        "coolant_c",
+        "combined_trim_pct",
+        "ltft_pct",
+        "module_voltage_v",
+        "log_maf"
+      ],
+      "features": {
+        "coolant_c": [
+          "1",
+          "T0",
+          "ambient",
+          "exp(-t/120)",
+          "exp(-t/360)",
+          "exp(-t/900)",
+          "T0*exp(-t/360)",
+          "ambient*exp(-t/360)",
+          "causal_mean_throttle_120s"
+        ],
+        "combined_trim_pct": [
+          "1",
+          "RPM/1000",
+          "throttle/100",
+          "(RPM/1000)*(throttle/100)",
+          "causal_mean_throttle_60s"
+        ],
+        "ltft_pct": [
+          "1",
+          "RPM/1000",
+          "throttle/100",
+          "(RPM/1000)*(throttle/100)",
+          "causal_mean_throttle_60s"
+        ],
+        "module_voltage_v": [
+          "1",
+          "RPM/1000",
+          "electrical_load"
+        ],
+        "log_maf": [
+          "1",
+          "log(RPM)",
+          "throttle/100",
+          "(throttle/100)^2",
+          "log(IAT+273.15)",
+          "log(MAP)"
+        ]
+      },
+      "fit": "Healthy normal+benign tuning trips only; standardize nonconstant predictors using training-only means/SD, constant SD ->1; ridge objective mean squared residual +0.01*sum(nonintercept coefficients^2). Intercept unpenalized. Causal rolling features require full window, otherwise target ineligible. No fitting on anomaly or insufficient rows.",
+      "scales": "Center each target residual by healthy training median and divide by max(1.4826*MAD, floor) per RPM regime: idle<1100,part-load1100..2500,moderate>2500. Require300 eligible training rows from>=2 families/regime, else ineligible. Floors C1.0,combined trim2.0pp,LTFT1.0pp,V0.10,logMAF0.05. No test-derived centers/scales.",
+      "update": "z0=0; z=(1-alpha)*z+alpha*r; |z|>h for30 eligible consecutive seconds triggers target alarm. Max across targets; two fuel targets map to one indicator. No textbook independent-normal false alarm claim.",
+      "alpha_grid": [
+        0.02,
+        0.05,
+        0.1
+      ],
+      "h_grid": [
+        2,
+        3,
+        4
+      ],
+      "selection": "Four leave-one-family-out tuning folds; in each fit healthy conditional means/scales on three families and predict all five held-out tuning trips. Select configuration lexicographically: lowest false-alarm-trip count on pooled8 normal/benign tuning trips; then lowest missed-event count on8 abnormal trips (abstentions are misses); then smallest summed delay over8 abnormal trips, misses penalized remaining trip time; then larger h, then smaller alpha. Report insufficient-trip abstention separately. No extra grid/model search. Refit selected model on all8 healthy tuning trips and freeze."
+    }
+  },
+  "metrics": {
+    "primary_recall_denominator": 48,
+    "negative_trip_denominator": 48,
+    "insufficient_trip_denominator": 24,
+    "event_detected": "First new qualifying alarm in the affected indicator with decision time>=onset and<1800. Pre-existing alarm onset before injection earns no detection credit; wrong-indicator alarms are separately reported. Also report ordinary trip-level any-alarm confusion so event rules do not hide nuisance alarms.",
+    "false_alarms": "Trip rate on24 normal+24 benign; episodes/hour on their eligible exposure plus pre-onset exposure of abnormal trips. On unaffected indicators of abnormal trips report alarms separately. Insufficient-class NO_ANOMALY is false reassurance, not a healthy true negative.",
+    "abstention": "Overall trip and per-indicator/time coverage by class. Abnormal abstentions stay in miss denominator.",
+    "lead_time": "reference_s - decision_time_s for detected affected-indicator events; positive early/negative late. Abrupt reference=onset. Report median/IQR plus detected numerator and missed/censored count. Never impute zero for misses. Paired method difference uses only jointly detected trips and reports that subset size alongside full recall.",
+    "uncertainty": "2000 paired family-cluster bootstrap resamples of24 test families, seed20261202, percentile95% intervals. Same resampled families for all methods. If fewer than2 valid paired detections in a bootstrap replicate, interval for that lead statistic is undefined; report usable replicate count, not fabricated bounds.",
+    "decision": "EWMA useful for this generator if gradual recall improves, OR paired gradual lead improves with recall no worse, AND negative-trip false alarms and class-specific normal/benign/abnormal abstention are no worse than thresholds. Insufficient false reassurance must also not worsen. No guaranteed win or real-vehicle conclusion."
+  },
+  "minimal_later_outputs": [
+    "frozen generator and dataset hashes",
+    "synthetic input JSONL and separate truth table",
+    "threshold and EWMA implementation/config hashes",
+    "one results CSV with counts/denominators",
+    "representative time-series plots plus failure examples"
+  ],
+  "physical_rationale": [
+    "Coolant has thermal inertia and startup/ambient dependence; a thermostat-like synthetic change alters equilibrium/time constant rather than jumping actual coolant instantaneously.",
+    "Short-term mixture correction reacts faster than learned long-term correction; combined correction uses multiplicative percentages. These synthetic waveforms do not map uniquely to a component fault.",
+    "Running module voltage responds to electrical demand; brief load dips differ from persistent telemetry shifts. Charging strategy and actual GTI thresholds remain unverified.",
+    "Four-stroke flow scales with displacement,RPM,air density and volumetric efficiency; throttle/MAP set load. Turbo/high-load cases require a later expanded validated context and are excluded here.",
+    "Seeds and labels predate detectors; this is within-generator evaluation with shared scenario knowledge, not blind validation on an independent physical system."
+  ],
+  "references": [
+    {
+      "source": "Project-Aria OBD integration",
+      "url": "https://github.com/drosadocastro-bit/Project-Aria/blob/8af603793234de48f04140ab95414d7e4e23d4f3/core/obd_integration.py",
+      "commit": "8af603793234de48f04140ab95414d7e4e23d4f3",
+      "blob": "e610977657c8cea8cd1a13623bf40c016b04f54d",
+      "sha256": "1fa5560974ac406d04a1af07c9da944fbc61ff18486ad7f56adc7dc8097f0d39",
+      "use": "Inspected complete source; reference-only. Do not import auto-connecting global monitor. No upstream code copied."
+    },
+    {
+      "source": "python-OBD command definitions",
+      "url": "https://python-obd.readthedocs.io/en/latest/Command%20Tables/",
+      "use": "Units/PID names; module voltage distinct from adapter voltage; not proof of GTI PID support"
+    },
+    {
+      "source": "Ross-Tech Fuel Trim Info",
+      "url": "https://wiki.ross-tech.com/wiki/index.php/Fuel_Trim_Info",
+      "use": "Fuel correction and load/airflow context; not a source of the synthetic thresholds"
+    },
+    {
+      "source": "NIST EWMA",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm",
+      "use": "Recursion and small-shift rationale; correlated residuals invalidate unqualified independent-Gaussian error-rate assumptions"
+    },
+    {
+      "source": "Volkswagen Golf VI GTI",
+      "url": "https://www.volkswagen-newsroom.com/en/golf-6-gti-20092012-19514",
+      "use": "2.0L TSI reference only; actual vehicle configuration not verified"
+    }
+  ],
+  "implementation_override": {
+    "fit_classes": [
+      "normal"
+    ],
+    "authority": "MVE-IMP-001 instruction4; supersedes original normal+benign fit pool. Benign trips only used for false-alarm selection.",
+    "healthy_fit_trip_count": 4
+  }
+}

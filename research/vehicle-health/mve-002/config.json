@@ -1,0 +1,27 @@
+{
+  "experiment": "ARIA-2.0-VEHICLE-MVE-002",
+  "hypothesis_origin": "Exploratory MVE-IMP-001 results; its held-out set is not independent validation of this hypothesis.",
+  "composition": {"coolant": "threshold", "fuel_trims": "threshold", "voltage": "threshold", "airflow": "frozen_ewma"},
+  "ewma": {"alpha": 0.02, "h": 4, "fit": "Use unchanged MVE-IMP-001 model; zero refitting or selection"},
+  "data": {
+    "families": 24,
+    "trips_per_family": 5,
+    "trips": 120,
+    "seconds_per_trip": 1800,
+    "new_identity_prefix": "mve002-",
+    "design": "Reuse original balanced test scenario/axis/sign assignment, but replace every family/trip identity; redraw onset and amplitude with new named streams, except fixed gradual-coolant onset 60. All physical, noise and capture streams use new identities. No original telemetry reused.",
+    "scope": "Fresh pseudorandom families under the same frozen synthetic generator; not new real-vehicle evidence."
+  },
+  "advantage_criterion": {
+    "reference": "threshold",
+    "recall": "hybrid detects strictly more of the 48 anomalies; abstained anomalies count as misses",
+    "false_alarms": "hybrid negative-trip count <= threshold, both overall and separately for normal and benign_unusual",
+    "abstention": "hybrid correct insufficient-evidence abstention count >= threshold",
+    "all_conditions_required": true,
+    "statistics": "Point-estimate experimental criterion, not a significance claim. Report paired family-cluster 95% intervals separately."
+  },
+  "timing": "Reuse original qualified event timestamps; no pre-onset credit. Lead = generator reference minus first post-onset correct-indicator event. Misses remain censored.",
+  "confidence": {"family_bootstrap_repetitions": 2000, "seed": 2026120202},
+  "P1C-R1-G01": "OPEN",
+  "live_inference_and_vehicle_access": "NOT_AUTHORIZED"
+}

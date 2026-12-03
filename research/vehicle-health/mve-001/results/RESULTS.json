@@ -1,0 +1,2483 @@
+{
+  "experiment": "ARIA-2.0-VEHICLE-MVE-IMP-001",
+  "test_trips": 120,
+  "selected_parameters": {
+    "alpha": 0.02,
+    "h": 4,
+    "normal_fit_trips": 4
+  },
+  "results": {
+    "always_no": {
+      "overall": {
+        "trips": 120,
+        "anomalies": 48,
+        "detected": 0,
+        "missed": 48,
+        "recall": 0.0,
+        "negative_trips": 48,
+        "false_alarm_trips": 0,
+        "false_alarm_trip_rate": 0.0,
+        "abstentions": 0,
+        "correct_abstentions": 0,
+        "incorrect_abstentions": 0,
+        "insufficient_trips": 24,
+        "false_reassurance": 24,
+        "insufficient_anomaly_decisions": 0,
+        "false_alarm_episodes": 0,
+        "eligible_negative_trip_hours": 30.46638888888889,
+        "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+        "pre_onset_alarm_episodes": 0,
+        "wrong_indicator_alarms": 0,
+        "delay_seconds_detected_only": {
+          "n": 0,
+          "median": null,
+          "q25": null,
+          "q75": null
+        },
+        "lead_seconds_detected_only": {
+          "n": 0,
+          "median": null,
+          "q25": null,
+          "q75": null
+        },
+        "censored_misses": 48,
+        "decisions": {
+          "ANOMALY": 0,
+          "NO_ANOMALY": 120,
+          "INSUFFICIENT_EVIDENCE": 0
+        }
+      },
+      "by_class": {
+        "normal": {
+          "trips": 24,
+          "anomalies": 0,
+          "detected": 0,
+          "missed": 0,
+          "recall": null,
+          "negative_trips": 24,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": 0.0,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 12.0,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 24,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "benign_unusual": {
+          "trips": 24,
+          "anomalies": 0,
+          "detected": 0,
+          "missed": 0,
+          "recall": null,
+          "negative_trips": 24,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": 0.0,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 12.0,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 24,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "gradual_degradation": {
+          "trips": 24,
+          "anomalies": 24,
+          "detected": 0,
+          "missed": 24,
+          "recall": 0.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 2.817222222222222,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 24,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 24,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "abrupt_abnormal": {
+          "trips": 24,
+          "anomalies": 24,
+          "detected": 0,
+          "missed": 24,
+          "recall": 0.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 3.6491666666666664,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 24,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 24,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "insufficient_evidence": {
+          "trips": 24,
+          "anomalies": 0,
+          "detected": 0,
+          "missed": 0,
+          "recall": null,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 24,
+          "false_reassurance": 24,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 0.0,
+          "false_alarm_episodes_per_eligible_trip_hour": null,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 24,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        }
+      },
+      "by_indicator": {
+        "coolant": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 0,
+          "missed": 12,
+          "recall": 0.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 1.0366666666666666,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 12,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 12,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "fuel_trims": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 0,
+          "missed": 12,
+          "recall": 0.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 1.7525,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 12,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 12,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "voltage": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 0,
+          "missed": 12,
+          "recall": 0.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 1.8194444444444444,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 12,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 12,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "airflow": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 0,
+          "missed": 12,
+          "recall": 0.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 1.8577777777777778,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 12,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 12,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        }
+      },
+      "indicator_by_abnormal_class": {
+        "coolant": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.9366666666666666,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "lead_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "censored_misses": 6,
+            "decisions": {
+              "ANOMALY": 0,
+              "NO_ANOMALY": 6,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.1,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "lead_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "censored_misses": 6,
+            "decisions": {
+              "ANOMALY": 0,
+              "NO_ANOMALY": 6,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        },
+        "fuel_trims": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.9341666666666667,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "lead_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "censored_misses": 6,
+            "decisions": {
+              "ANOMALY": 0,
+              "NO_ANOMALY": 6,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.8183333333333334,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "lead_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "censored_misses": 6,
+            "decisions": {
+              "ANOMALY": 0,
+              "NO_ANOMALY": 6,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        },
+        "voltage": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.89,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "lead_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "censored_misses": 6,
+            "decisions": {
+              "ANOMALY": 0,
+              "NO_ANOMALY": 6,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.9294444444444444,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "lead_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "censored_misses": 6,
+            "decisions": {
+              "ANOMALY": 0,
+              "NO_ANOMALY": 6,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        },
+        "airflow": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.8883333333333333,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "lead_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "censored_misses": 6,
+            "decisions": {
+              "ANOMALY": 0,
+              "NO_ANOMALY": 6,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 0,
+            "missed": 6,
+            "recall": 0.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.9694444444444444,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "lead_seconds_detected_only": {
+              "n": 0,
+              "median": null,
+              "q25": null,
+              "q75": null
+            },
+            "censored_misses": 6,
+            "decisions": {
+              "ANOMALY": 0,
+              "NO_ANOMALY": 6,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        }
+      },
+      "negative_trip_alarms_by_indicator": {
+        "coolant": 0,
+        "fuel_trims": 0,
+        "voltage": 0,
+        "airflow": 0
+      }
+    },
+    "threshold": {
+      "overall": {
+        "trips": 120,
+        "anomalies": 48,
+        "detected": 44,
+        "missed": 4,
+        "recall": 0.9166666666666666,
+        "negative_trips": 48,
+        "false_alarm_trips": 0,
+        "false_alarm_trip_rate": 0.0,
+        "abstentions": 24,
+        "correct_abstentions": 24,
+        "incorrect_abstentions": 0,
+        "insufficient_trips": 24,
+        "false_reassurance": 0,
+        "insufficient_anomaly_decisions": 0,
+        "false_alarm_episodes": 0,
+        "eligible_negative_trip_hours": 30.463333333333335,
+        "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+        "pre_onset_alarm_episodes": 0,
+        "wrong_indicator_alarms": 0,
+        "delay_seconds_detected_only": {
+          "n": 44,
+          "median": 612.5,
+          "q25": 30.0,
+          "q75": 849.25
+        },
+        "lead_seconds_detected_only": {
+          "n": 44,
+          "median": -192.5,
+          "q25": -401.0,
+          "q75": -30.0
+        },
+        "censored_misses": 4,
+        "decisions": {
+          "ANOMALY": 44,
+          "NO_ANOMALY": 52,
+          "INSUFFICIENT_EVIDENCE": 24
+        }
+      },
+      "by_class": {
+        "normal": {
+          "trips": 24,
+          "anomalies": 0,
+          "detected": 0,
+          "missed": 0,
+          "recall": null,
+          "negative_trips": 24,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": 0.0,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 11.998611111111112,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 24,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "benign_unusual": {
+          "trips": 24,
+          "anomalies": 0,
+          "detected": 0,
+          "missed": 0,
+          "recall": null,
+          "negative_trips": 24,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": 0.0,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 11.999722222222223,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 24,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "gradual_degradation": {
+          "trips": 24,
+          "anomalies": 24,
+          "detected": 21,
+          "missed": 3,
+          "recall": 0.875,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 2.8161111111111112,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 21,
+            "median": 850.0,
+            "q25": 724.0,
+            "q75": 1259.0
+          },
+          "lead_seconds_detected_only": {
+            "n": 21,
+            "median": -310.0,
+            "q25": -719.0,
+            "q75": -184.0
+          },
+          "censored_misses": 3,
+          "decisions": {
+            "ANOMALY": 21,
+            "NO_ANOMALY": 3,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "abrupt_abnormal": {
+          "trips": 24,
+          "anomalies": 24,
+          "detected": 23,
+          "missed": 1,
+          "recall": 0.9583333333333334,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 3.648888888888889,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 23,
+            "median": 30.0,
+            "q25": 29.0,
+            "q75": 304.0
+          },
+          "lead_seconds_detected_only": {
+            "n": 23,
+            "median": -30.0,
+            "q25": -304.0,
+            "q75": -29.0
+          },
+          "censored_misses": 1,
+          "decisions": {
+            "ANOMALY": 23,
+            "NO_ANOMALY": 1,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "insufficient_evidence": {
+          "trips": 24,
+          "anomalies": 0,
+          "detected": 0,
+          "missed": 0,
+          "recall": null,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 24,
+          "correct_abstentions": 24,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 24,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 0.0,
+          "false_alarm_episodes_per_eligible_trip_hour": null,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 0,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 24
+          }
+        }
+      },
+      "by_indicator": {
+        "coolant": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 12,
+          "missed": 0,
+          "recall": 1.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 1.0363888888888888,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 12,
+            "median": 965.5,
+            "q25": 405.75,
+            "q75": 1259.0
+          },
+          "lead_seconds_detected_only": {
+            "n": 12,
+            "median": -695.5,
+            "q25": -719.0,
+            "q75": -405.75
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 12,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "fuel_trims": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 12,
+          "missed": 0,
+          "recall": 1.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 1.7525,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 12,
+            "median": 350.0,
+            "q25": 29.0,
+            "q75": 858.0
+          },
+          "lead_seconds_detected_only": {
+            "n": 12,
+            "median": -80.0,
+            "q25": -318.0,
+            "q75": -29.0
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 12,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "voltage": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 12,
+          "missed": 0,
+          "recall": 1.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 1.818888888888889,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 12,
+            "median": 383.5,
+            "q25": 30.0,
+            "q75": 745.25
+          },
+          "lead_seconds_detected_only": {
+            "n": 12,
+            "median": -113.5,
+            "q25": -205.25,
+            "q75": -30.0
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 12,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "airflow": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 8,
+          "missed": 4,
+          "recall": 0.6666666666666666,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 1.8572222222222223,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 8,
+            "median": 298.0,
+            "q25": 29.0,
+            "q75": 667.5
+          },
+          "lead_seconds_detected_only": {
+            "n": 8,
+            "median": -29.5,
+            "q25": -275.0,
+            "q75": -29.0
+          },
+          "censored_misses": 4,
+          "decisions": {
+            "ANOMALY": 8,
+            "NO_ANOMALY": 4,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        }
+      },
+      "indicator_by_abnormal_class": {
+        "coolant": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.9366666666666666,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 386.5,
+              "q25": 318.75,
+              "q75": 469.25
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -386.5,
+              "q25": -469.25,
+              "q75": -318.75
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.09972222222222223,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 1259.0,
+              "q25": 1259.0,
+              "q75": 1259.0
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -719.0,
+              "q25": -719.0,
+              "q75": -719.0
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        },
+        "fuel_trims": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.9341666666666667,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 29.0,
+              "q25": 29.0,
+              "q75": 29.75
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -29.0,
+              "q25": -29.75,
+              "q75": -29.0
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.8183333333333334,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 866.0,
+              "q25": 721.75,
+              "q75": 883.5
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -326.0,
+              "q25": -343.5,
+              "q75": -181.75
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        },
+        "voltage": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.8897222222222222,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 30.0,
+              "q25": 29.25,
+              "q75": 32.25
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -30.0,
+              "q25": -32.25,
+              "q75": -29.25
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.9291666666666667,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 749.5,
+              "q25": 728.25,
+              "q75": 821.75
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -209.5,
+              "q25": -281.75,
+              "q75": -188.25
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        },
+        "airflow": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 5,
+            "missed": 1,
+            "recall": 0.8333333333333334,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.8883333333333333,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 5,
+              "median": 29.0,
+              "q25": 29.0,
+              "q75": 30.0
+            },
+            "lead_seconds_detected_only": {
+              "n": 5,
+              "median": -29.0,
+              "q25": -30.0,
+              "q75": -29.0
+            },
+            "censored_misses": 1,
+            "decisions": {
+              "ANOMALY": 5,
+              "NO_ANOMALY": 1,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 3,
+            "missed": 3,
+            "recall": 0.5,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.9688888888888889,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 3,
+              "median": 693.0,
+              "q25": 629.5,
+              "q75": 937.0
+            },
+            "lead_seconds_detected_only": {
+              "n": 3,
+              "median": -153.0,
+              "q25": -397.0,
+              "q75": -89.5
+            },
+            "censored_misses": 3,
+            "decisions": {
+              "ANOMALY": 3,
+              "NO_ANOMALY": 3,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        }
+      },
+      "negative_trip_alarms_by_indicator": {
+        "coolant": 0,
+        "fuel_trims": 0,
+        "voltage": 0,
+        "airflow": 0
+      }
+    },
+    "ewma": {
+      "overall": {
+        "trips": 120,
+        "anomalies": 48,
+        "detected": 48,
+        "missed": 0,
+        "recall": 1.0,
+        "negative_trips": 48,
+        "false_alarm_trips": 12,
+        "false_alarm_trip_rate": 0.25,
+        "abstentions": 22,
+        "correct_abstentions": 22,
+        "incorrect_abstentions": 0,
+        "insufficient_trips": 24,
+        "false_reassurance": 0,
+        "insufficient_anomaly_decisions": 2,
+        "false_alarm_episodes": 24,
+        "eligible_negative_trip_hours": 30.461666666666666,
+        "false_alarm_episodes_per_eligible_trip_hour": 0.7878754719045795,
+        "pre_onset_alarm_episodes": 3,
+        "wrong_indicator_alarms": 9,
+        "delay_seconds_detected_only": {
+          "n": 48,
+          "median": 243.5,
+          "q25": 58.75,
+          "q75": 482.0
+        },
+        "lead_seconds_detected_only": {
+          "n": 48,
+          "median": -56.0,
+          "q25": -147.0,
+          "q75": 22.0
+        },
+        "censored_misses": 0,
+        "decisions": {
+          "ANOMALY": 62,
+          "NO_ANOMALY": 36,
+          "INSUFFICIENT_EVIDENCE": 22
+        }
+      },
+      "by_class": {
+        "normal": {
+          "trips": 24,
+          "anomalies": 0,
+          "detected": 0,
+          "missed": 0,
+          "recall": null,
+          "negative_trips": 24,
+          "false_alarm_trips": 5,
+          "false_alarm_trip_rate": 0.20833333333333334,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 10,
+          "eligible_negative_trip_hours": 11.997777777777777,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.8334876829042416,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 5,
+            "NO_ANOMALY": 19,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "benign_unusual": {
+          "trips": 24,
+          "anomalies": 0,
+          "detected": 0,
+          "missed": 0,
+          "recall": null,
+          "negative_trips": 24,
+          "false_alarm_trips": 7,
+          "false_alarm_trip_rate": 0.2916666666666667,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 11,
+          "eligible_negative_trip_hours": 11.998888888888889,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.9167515510695434,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 7,
+            "NO_ANOMALY": 17,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "gradual_degradation": {
+          "trips": 24,
+          "anomalies": 24,
+          "detected": 24,
+          "missed": 0,
+          "recall": 1.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 1,
+          "eligible_negative_trip_hours": 2.8161111111111112,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.3550996251726179,
+          "pre_onset_alarm_episodes": 1,
+          "wrong_indicator_alarms": 2,
+          "delay_seconds_detected_only": {
+            "n": 24,
+            "median": 500.0,
+            "q25": 387.25,
+            "q75": 793.75
+          },
+          "lead_seconds_detected_only": {
+            "n": 24,
+            "median": 40.0,
+            "q25": -253.75,
+            "q75": 152.75
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 24,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "abrupt_abnormal": {
+          "trips": 24,
+          "anomalies": 24,
+          "detected": 24,
+          "missed": 0,
+          "recall": 1.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 2,
+          "eligible_negative_trip_hours": 3.648888888888889,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.5481120584652862,
+          "pre_onset_alarm_episodes": 2,
+          "wrong_indicator_alarms": 7,
+          "delay_seconds_detected_only": {
+            "n": 24,
+            "median": 58.5,
+            "q25": 44.0,
+            "q75": 94.5
+          },
+          "lead_seconds_detected_only": {
+            "n": 24,
+            "median": -58.5,
+            "q25": -94.5,
+            "q75": -44.0
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 24,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "insufficient_evidence": {
+          "trips": 24,
+          "anomalies": 0,
+          "detected": 0,
+          "missed": 0,
+          "recall": null,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 22,
+          "correct_abstentions": 22,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 24,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 2,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 0.0,
+          "false_alarm_episodes_per_eligible_trip_hour": null,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "lead_seconds_detected_only": {
+            "n": 0,
+            "median": null,
+            "q25": null,
+            "q75": null
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 2,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 22
+          }
+        }
+      },
+      "by_indicator": {
+        "coolant": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 12,
+          "missed": 0,
+          "recall": 1.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 0,
+          "eligible_negative_trip_hours": 1.0363888888888888,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+          "pre_onset_alarm_episodes": 0,
+          "wrong_indicator_alarms": 0,
+          "delay_seconds_detected_only": {
+            "n": 12,
+            "median": 243.5,
+            "q25": 164.25,
+            "q75": 601.75
+          },
+          "lead_seconds_detected_only": {
+            "n": 12,
+            "median": -159.5,
+            "q25": -242.5,
+            "q75": -77.75
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 12,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "fuel_trims": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 12,
+          "missed": 0,
+          "recall": 1.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 1,
+          "eligible_negative_trip_hours": 1.7525,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.5706134094151213,
+          "pre_onset_alarm_episodes": 1,
+          "wrong_indicator_alarms": 6,
+          "delay_seconds_detected_only": {
+            "n": 12,
+            "median": 224.0,
+            "q25": 64.5,
+            "q75": 637.5
+          },
+          "lead_seconds_detected_only": {
+            "n": 12,
+            "median": -69.0,
+            "q25": -97.5,
+            "q75": -49.25
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 12,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "voltage": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 12,
+          "missed": 0,
+          "recall": 1.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 1,
+          "eligible_negative_trip_hours": 1.818888888888889,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.5497861942577886,
+          "pre_onset_alarm_episodes": 1,
+          "wrong_indicator_alarms": 1,
+          "delay_seconds_detected_only": {
+            "n": 12,
+            "median": 183.5,
+            "q25": 43.25,
+            "q75": 400.25
+          },
+          "lead_seconds_detected_only": {
+            "n": 12,
+            "median": 21.0,
+            "q25": -41.75,
+            "q75": 133.25
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 12,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        },
+        "airflow": {
+          "trips": 12,
+          "anomalies": 12,
+          "detected": 12,
+          "missed": 0,
+          "recall": 1.0,
+          "negative_trips": 0,
+          "false_alarm_trips": 0,
+          "false_alarm_trip_rate": null,
+          "abstentions": 0,
+          "correct_abstentions": 0,
+          "incorrect_abstentions": 0,
+          "insufficient_trips": 0,
+          "false_reassurance": 0,
+          "insufficient_anomaly_decisions": 0,
+          "false_alarm_episodes": 1,
+          "eligible_negative_trip_hours": 1.8572222222222223,
+          "false_alarm_episodes_per_eligible_trip_hour": 0.5384385282680227,
+          "pre_onset_alarm_episodes": 1,
+          "wrong_indicator_alarms": 2,
+          "delay_seconds_detected_only": {
+            "n": 12,
+            "median": 187.0,
+            "q25": 56.25,
+            "q75": 679.5
+          },
+          "lead_seconds_detected_only": {
+            "n": 12,
+            "median": -58.5,
+            "q25": -139.5,
+            "q75": -43.5
+          },
+          "censored_misses": 0,
+          "decisions": {
+            "ANOMALY": 12,
+            "NO_ANOMALY": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          }
+        }
+      },
+      "indicator_by_abnormal_class": {
+        "coolant": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.9366666666666666,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 159.5,
+              "q25": 147.0,
+              "q75": 217.75
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -159.5,
+              "q25": -217.75,
+              "q75": -147.0
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.09972222222222223,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 667.5,
+              "q25": 392.75,
+              "q75": 804.25
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -127.5,
+              "q25": -264.25,
+              "q75": 147.25
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        },
+        "fuel_trims": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 1,
+            "eligible_negative_trip_hours": 0.9341666666666667,
+            "false_alarm_episodes_per_eligible_trip_hour": 1.0704727921498662,
+            "pre_onset_alarm_episodes": 1,
+            "wrong_indicator_alarms": 6,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 61.0,
+              "q25": 51.0,
+              "q75": 69.5
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -61.0,
+              "q25": -69.5,
+              "q75": -51.0
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.8183333333333334,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 639.0,
+              "q25": 456.75,
+              "q75": 732.0
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -99.0,
+              "q25": -192.0,
+              "q75": 83.25
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        },
+        "voltage": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 1,
+            "eligible_negative_trip_hours": 0.8897222222222222,
+            "false_alarm_episodes_per_eligible_trip_hour": 1.123946300343428,
+            "pre_onset_alarm_episodes": 1,
+            "wrong_indicator_alarms": 1,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 42.5,
+              "q25": 36.5,
+              "q75": 44.0
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -42.5,
+              "q25": -44.0,
+              "q75": -36.5
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.9291666666666667,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 403.5,
+              "q25": 367.75,
+              "q75": 421.25
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": 136.5,
+              "q25": 118.75,
+              "q75": 172.25
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        },
+        "airflow": {
+          "abrupt_abnormal": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 0,
+            "eligible_negative_trip_hours": 0.8883333333333333,
+            "false_alarm_episodes_per_eligible_trip_hour": 0.0,
+            "pre_onset_alarm_episodes": 0,
+            "wrong_indicator_alarms": 0,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 54.5,
+              "q25": 45.75,
+              "q75": 58.75
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -54.5,
+              "q25": -58.75,
+              "q75": -45.75
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          },
+          "gradual_degradation": {
+            "trips": 6,
+            "anomalies": 6,
+            "detected": 6,
+            "missed": 0,
+            "recall": 1.0,
+            "negative_trips": 0,
+            "false_alarm_trips": 0,
+            "false_alarm_trip_rate": null,
+            "abstentions": 0,
+            "correct_abstentions": 0,
+            "incorrect_abstentions": 0,
+            "insufficient_trips": 0,
+            "false_reassurance": 0,
+            "insufficient_anomaly_decisions": 0,
+            "false_alarm_episodes": 1,
+            "eligible_negative_trip_hours": 0.9688888888888889,
+            "false_alarm_episodes_per_eligible_trip_hour": 1.0321100917431192,
+            "pre_onset_alarm_episodes": 1,
+            "wrong_indicator_alarms": 2,
+            "delay_seconds_detected_only": {
+              "n": 6,
+              "median": 717.0,
+              "q25": 465.0,
+              "q75": 828.0
+            },
+            "lead_seconds_detected_only": {
+              "n": 6,
+              "median": -177.0,
+              "q25": -288.0,
+              "q75": 75.0
+            },
+            "censored_misses": 0,
+            "decisions": {
+              "ANOMALY": 6,
+              "NO_ANOMALY": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        }
+      },
+      "negative_trip_alarms_by_indicator": {
+        "coolant": 11,
+        "fuel_trims": 0,
+        "voltage": 0,
+        "airflow": 1
+      }
+    }
+  },
+  "comparison": {
+    "preregistered_advantage_demonstrated": false,
+    "benefit_condition": true,
+    "guard_conditions": {
+      "no_worse_negative_false_alarms": false,
+      "no_worse_false_reassurance": true,
+      "no_worse_abstention_normal": true,
+      "no_worse_abstention_benign_unusual": true,
+      "no_worse_abstention_all_anomalies": true
+    },
+    "paired_gradual_lead_difference_s": {
+      "n": 21,
+      "median": 397.0,
+      "q25": 282.0,
+      "q75": 460.0
+    },
+    "interpretation": "Exploratory within-generator comparison; not a real-vehicle or predictive-maintenance validation."
+  },
+  "confidence_intervals": {
+    "method": "paired percentile family-cluster bootstrap",
+    "families": 24,
+    "repetitions": 2000,
+    "seed": 20261202,
+    "metrics": {
+      "always_no": {
+        "normal/false_alarm_trip_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "normal/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "benign_unusual/false_alarm_trip_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "benign_unusual/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "gradual_degradation/recall": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "gradual_degradation/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "abrupt_abnormal/recall": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "abrupt_abnormal/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "insufficient_evidence/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "insufficient_evidence/false_reassurance_rate": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "usable_replicates": 2000
+        },
+        "all_anomalies/recall": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "all_anomalies/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "negative/false_alarm_trip_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "negative/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        }
+      },
+      "threshold": {
+        "normal/false_alarm_trip_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "normal/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "benign_unusual/false_alarm_trip_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "benign_unusual/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "gradual_degradation/recall": {
+          "lower": 0.75,
+          "upper": 1.0,
+          "usable_replicates": 2000
+        },
+        "gradual_degradation/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "gradual_degradation/median_delay_s": {
+          "lower": 741.0,
+          "upper": 1181.0,
+          "usable_replicates": 2000
+        },
+        "gradual_degradation/median_lead_s": {
+          "lower": -641.0,
+          "upper": -201.0,
+          "usable_replicates": 2000
+        },
+        "abrupt_abnormal/recall": {
+          "lower": 0.875,
+          "upper": 1.0,
+          "usable_replicates": 2000
+        },
+        "abrupt_abnormal/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "abrupt_abnormal/median_delay_s": {
+          "lower": 29.0,
+          "upper": 164.5374999999998,
+          "usable_replicates": 2000
+        },
+        "abrupt_abnormal/median_lead_s": {
+          "lower": -164.5375,
+          "upper": -29.0,
+          "usable_replicates": 2000
+        },
+        "insufficient_evidence/abstention_rate": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "usable_replicates": 2000
+        },
+        "insufficient_evidence/false_reassurance_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "all_anomalies/recall": {
+          "lower": 0.8333333333333334,
+          "upper": 0.9791666666666666,
+          "usable_replicates": 2000
+        },
+        "all_anomalies/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "negative/false_alarm_trip_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "negative/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        }
+      },
+      "ewma": {
+        "normal/false_alarm_trip_rate": {
+          "lower": 0.041666666666666664,
+          "upper": 0.375,
+          "usable_replicates": 2000
+        },
+        "normal/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "benign_unusual/false_alarm_trip_rate": {
+          "lower": 0.125,
+          "upper": 0.4583333333333333,
+          "usable_replicates": 2000
+        },
+        "benign_unusual/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "gradual_degradation/recall": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "usable_replicates": 2000
+        },
+        "gradual_degradation/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "gradual_degradation/median_delay_s": {
+          "lower": 397.0,
+          "upper": 717.0,
+          "usable_replicates": 2000
+        },
+        "gradual_degradation/median_lead_s": {
+          "lower": -177.0,
+          "upper": 143.0,
+          "usable_replicates": 2000
+        },
+        "abrupt_abnormal/recall": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "usable_replicates": 2000
+        },
+        "abrupt_abnormal/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "abrupt_abnormal/median_delay_s": {
+          "lower": 47.0,
+          "upper": 78.0,
+          "usable_replicates": 2000
+        },
+        "abrupt_abnormal/median_lead_s": {
+          "lower": -78.0,
+          "upper": -47.0,
+          "usable_replicates": 2000
+        },
+        "insufficient_evidence/abstention_rate": {
+          "lower": 0.7916666666666666,
+          "upper": 1.0,
+          "usable_replicates": 2000
+        },
+        "insufficient_evidence/false_reassurance_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "all_anomalies/recall": {
+          "lower": 1.0,
+          "upper": 1.0,
+          "usable_replicates": 2000
+        },
+        "all_anomalies/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        },
+        "negative/false_alarm_trip_rate": {
+          "lower": 0.125,
+          "upper": 0.375,
+          "usable_replicates": 2000
+        },
+        "negative/abstention_rate": {
+          "lower": 0.0,
+          "upper": 0.0,
+          "usable_replicates": 2000
+        }
+      }
+    },
+    "ewma_minus_threshold": {
+      "gradual_recall": {
+        "lower": 0.0,
+        "upper": 0.25,
+        "usable_replicates": 2000
+      },
+      "negative_false_alarm_trip_rate": {
+        "lower": 0.125,
+        "upper": 0.375,
+        "usable_replicates": 2000
+      },
+      "paired_gradual_median_lead_s": {
+        "lower": 294.0,
+        "upper": 453.0,
+        "usable_replicates": 2000
+      }
+    }
+  },
+  "limits": "Synthetic within-generator detection, not validated predictive maintenance. Abstained anomalies count as misses. Lead statistics condition on detected events, with misses separately censored."
+}

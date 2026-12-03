@@ -1,0 +1,16 @@
+method,class,trips,detected,missed,false_alarm_trips,correct_abstentions,incorrect_abstentions,false_reassurance,median_delay_s,median_lead_s,detected_n
+always_no,normal,24,0,0,0,0,0,0,,,0
+always_no,benign_unusual,24,0,0,0,0,0,0,,,0
+always_no,gradual_degradation,24,0,24,0,0,0,0,,,0
+always_no,abrupt_abnormal,24,0,24,0,0,0,0,,,0
+always_no,insufficient_evidence,24,0,0,0,0,0,24,,,0
+threshold,normal,24,0,0,0,0,0,0,,,0
+threshold,benign_unusual,24,0,0,0,0,0,0,,,0
+threshold,gradual_degradation,24,21,3,0,0,0,0,850.0,-310.0,21
+threshold,abrupt_abnormal,24,23,1,0,0,0,0,30.0,-30.0,23
+threshold,insufficient_evidence,24,0,0,0,24,0,0,,,0
+ewma,normal,24,0,0,5,0,0,0,,,0
+ewma,benign_unusual,24,0,0,7,0,0,0,,,0
+ewma,gradual_degradation,24,24,0,0,0,0,0,500.0,40.0,24
+ewma,abrupt_abnormal,24,24,0,0,0,0,0,58.5,-58.5,24
+ewma,insufficient_evidence,24,0,0,0,22,0,0,,,0
